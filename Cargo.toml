@@ -1,0 +1,10 @@
+[workspace]
+members = ["common/*", "2015/*"]
+default-members = ["common/cli"]
+resolver = "3"
+
+[workspace.dependencies]
+anyhow = "1.0.99"
+clap = { version = "4.5.47", features = ["derive"] }
+itertools = "0.14.0"
+md5 = "0.8.0"

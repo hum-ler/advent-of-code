@@ -1,0 +1,139 @@
+use std::{
+    fmt::Display,
+    fs::File,
+    io::{self, BufReader, Read},
+    path::PathBuf,
+};
+
+use anyhow::{Result, bail};
+use clap::Parser;
+
+#[derive(Parser)]
+struct Args {
+    #[arg(value_parser = clap::value_parser!(u16).range(2015..=2024))]
+    year: u16,
+
+    #[arg(value_parser = clap::value_parser!(u8).range(1..=25))]
+    day: u8,
+
+    #[arg(value_parser = clap::value_parser!(u8).range(1..=2))]
+    part: u8,
+
+    #[arg(short = 'i', long)]
+    input_file: Option<PathBuf>,
+}
+
+/// Trims newlines from the start and the end of the string.
+///
+/// Use this to get rid of empty lines at the beginning and the end of multi-line input.
+fn trim_newlines(input: &str) -> &str {
+    input.trim_start_matches("\n").trim_end_matches("\n")
+}
+
+/// The function to call to execute the solution.
+type Solution = dyn Fn(&str) -> Result<Box<dyn Display>>;
+
+/// Maps the given year-day-part combination to the [Solution] to execute.
+fn map_to_solution(year: u16, day: u8, part: u8) -> Option<Box<Solution>> {
+    match (year, day, part) {
+        (2015, 1, 1) => Some(Box::new(aoc_2015_1::part_1)),
+        (2015, 1, 2) => Some(Box::new(aoc_2015_1::part_2)),
+        (2015, 2, 1) => Some(Box::new(aoc_2015_2::part_1)),
+        (2015, 2, 2) => Some(Box::new(aoc_2015_2::part_2)),
+        (2015, 3, 1) => Some(Box::new(aoc_2015_3::part_1)),
+        (2015, 3, 2) => Some(Box::new(aoc_2015_3::part_2)),
+        (2015, 4, 1) => Some(Box::new(aoc_2015_4::part_1)),
+        (2015, 4, 2) => Some(Box::new(aoc_2015_4::part_2)),
+        (2015, 5, 1) => Some(Box::new(aoc_2015_5::part_1)),
+        (2015, 5, 2) => Some(Box::new(aoc_2015_5::part_2)),
+        (2015, 6, 1) => Some(Box::new(aoc_2015_6::part_1)),
+        (2015, 6, 2) => Some(Box::new(aoc_2015_6::part_2)),
+        (2015, 7, 1) => Some(Box::new(aoc_2015_7::part_1)),
+        (2015, 7, 2) => Some(Box::new(aoc_2015_7::part_2)),
+        (2015, 8, 1) => Some(Box::new(aoc_2015_8::part_1)),
+        (2015, 8, 2) => Some(Box::new(aoc_2015_8::part_2)),
+        (2015, 9, 1) => Some(Box::new(aoc_2015_9::part_1)),
+        (2015, 9, 2) => Some(Box::new(aoc_2015_9::part_2)),
+        (2015, 10, 1) => Some(Box::new(aoc_2015_10::part_1)),
+        (2015, 10, 2) => Some(Box::new(aoc_2015_10::part_2)),
+        (2015, 11, 1) => Some(Box::new(aoc_2015_11::part_1)),
+        (2015, 11, 2) => Some(Box::new(aoc_2015_11::part_2)),
+        (2015, 12, 1) => Some(Box::new(aoc_2015_12::part_1)),
+        (2015, 12, 2) => Some(Box::new(aoc_2015_12::part_2)),
+        (2015, 13, 1) => Some(Box::new(aoc_2015_13::part_1)),
+        (2015, 13, 2) => Some(Box::new(aoc_2015_13::part_2)),
+        (2015, 14, 1) => Some(Box::new(aoc_2015_14::part_1)),
+        (2015, 14, 2) => Some(Box::new(aoc_2015_14::part_2)),
+        (2015, 15, 1) => Some(Box::new(aoc_2015_15::part_1)),
+        (2015, 15, 2) => Some(Box::new(aoc_2015_15::part_2)),
+        (2015, 16, 1) => Some(Box::new(aoc_2015_16::part_1)),
+        (2015, 16, 2) => Some(Box::new(aoc_2015_16::part_2)),
+        (2015, 17, 1) => Some(Box::new(aoc_2015_17::part_1)),
+        (2015, 17, 2) => Some(Box::new(aoc_2015_17::part_2)),
+        (2015, 18, 1) => Some(Box::new(aoc_2015_18::part_1)),
+        (2015, 18, 2) => Some(Box::new(aoc_2015_18::part_2)),
+        (2015, 19, 1) => Some(Box::new(aoc_2015_19::part_1)),
+        (2015, 19, 2) => Some(Box::new(aoc_2015_19::part_2)),
+        (2015, 20, 1) => Some(Box::new(aoc_2015_20::part_1)),
+        (2015, 20, 2) => Some(Box::new(aoc_2015_20::part_2)),
+        (2015, 21, 1) => Some(Box::new(aoc_2015_21::part_1)),
+        (2015, 21, 2) => Some(Box::new(aoc_2015_21::part_2)),
+        (2015, 22, 1) => Some(Box::new(aoc_2015_22::part_1)),
+        (2015, 22, 2) => Some(Box::new(aoc_2015_22::part_2)),
+        (2015, 23, 1) => Some(Box::new(aoc_2015_23::part_1)),
+        (2015, 23, 2) => Some(Box::new(aoc_2015_23::part_2)),
+        (2015, 24, 1) => Some(Box::new(aoc_2015_24::part_1)),
+        (2015, 24, 2) => Some(Box::new(aoc_2015_24::part_2)),
+        (2015, 25, 1) => Some(Box::new(aoc_2015_25::part_1)),
+        _ => None,
+    }
+}
+
+/// Reads the entire input as a string from the given file or stdin.
+fn read_input_to_string(input_file: Option<PathBuf>, fallback_file: PathBuf) -> Result<String> {
+    let mut buffer = String::new();
+
+    let mut reader: Box<dyn Read> = if let Some(input_file) = input_file {
+        eprintln!("Reading input from file: {:?}", input_file);
+        Box::new(File::open(input_file)?)
+    } else if fallback_file.exists() {
+        eprintln!("Reading input from file: {:?}", fallback_file);
+        Box::new(File::open(fallback_file)?)
+    } else {
+        eprintln!("Reading input from stdin");
+        Box::new(BufReader::new(io::stdin().lock()))
+    };
+    reader.read_to_string(&mut buffer)?;
+
+    Ok(buffer)
+}
+
+fn main() -> Result<()> {
+    let args = Args::parse();
+
+    // Retrieve the corresponding solution.
+    let Some(solution) = map_to_solution(args.year, args.day, args.part) else {
+        bail!(
+            "Solution {} not implemented for aoc-{}-{}",
+            args.part,
+            args.year,
+            args.day,
+        );
+    };
+
+    // Read the input.
+    let fallback_file = [
+        args.year.to_string(),
+        args.day.to_string(),
+        String::from("input.txt"),
+    ]
+    .into_iter()
+    .collect::<PathBuf>();
+    let input = read_input_to_string(args.input_file, fallback_file)?;
+    let input = trim_newlines(&input);
+
+    // Run it and print the result.
+    println!("{}", solution(input)?);
+
+    Ok(())
+}
