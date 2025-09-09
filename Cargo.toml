@@ -1,5 +1,5 @@
 [workspace]
-members = ["common/*", "2015/*"]
+members = ["common/*", "2015/*", "2016/*"]
 default-members = ["common/cli"]
 resolver = "3"
 
@@ -8,3 +8,4 @@ anyhow = "1.0.99"
 clap = { version = "4.5.47", features = ["derive"] }
 itertools = "0.14.0"
 md5 = "0.8.0"
+pathfinding = "4.14.0"
