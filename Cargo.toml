@@ -1,11 +1,11 @@
 [workspace]
-members = ["common/*", "2015/*", "2016/*"]
+members = ["common/*", "2015/*", "2016/*", "2017/*"]
 default-members = ["common/cli"]
 resolver = "3"
 
 [workspace.dependencies]
-anyhow = "1.0.99"
-clap = { version = "4.5.47", features = ["derive"] }
+anyhow = "1.0.100"
+clap = { version = "4.5.48", features = ["derive"] }
 itertools = "0.14.0"
 md5 = "0.8.0"
 pathfinding = "4.14.0"
