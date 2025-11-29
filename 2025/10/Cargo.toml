@@ -1,0 +1,10 @@
+[package]
+name = "aoc-2025-10"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
+good_lp.workspace = true
+pathfinding.workspace = true
+z3.workspace = true

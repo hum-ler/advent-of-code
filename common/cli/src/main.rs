@@ -10,7 +10,7 @@ use clap::Parser;
 
 #[derive(Parser)]
 struct Args {
-    #[arg(value_parser = clap::value_parser!(u16).range(2015..=2024))]
+    #[arg(value_parser = clap::value_parser!(u16).range(2015..=2025))]
     year: u16,
 
     #[arg(value_parser = clap::value_parser!(u8).range(1..=25))]
@@ -279,6 +279,29 @@ fn map_to_solution(year: u16, day: u8, part: u8) -> Option<Box<Solution>> {
         (2019, 24, 1) => Some(Box::new(aoc_2019_24::part_1)),
         (2019, 24, 2) => Some(Box::new(aoc_2019_24::part_2)),
         (2019, 25, 1) => Some(Box::new(aoc_2019_25::part_1)),
+        (2025, 1, 1) => Some(Box::new(aoc_2025_1::part_1)),
+        (2025, 1, 2) => Some(Box::new(aoc_2025_1::part_2)),
+        (2025, 2, 1) => Some(Box::new(aoc_2025_2::part_1)),
+        (2025, 2, 2) => Some(Box::new(aoc_2025_2::part_2)),
+        (2025, 3, 1) => Some(Box::new(aoc_2025_3::part_1)),
+        (2025, 3, 2) => Some(Box::new(aoc_2025_3::part_2)),
+        (2025, 4, 1) => Some(Box::new(aoc_2025_4::part_1)),
+        (2025, 4, 2) => Some(Box::new(aoc_2025_4::part_2)),
+        (2025, 5, 1) => Some(Box::new(aoc_2025_5::part_1)),
+        (2025, 5, 2) => Some(Box::new(aoc_2025_5::part_2)),
+        (2025, 6, 1) => Some(Box::new(aoc_2025_6::part_1)),
+        (2025, 6, 2) => Some(Box::new(aoc_2025_6::part_2)),
+        (2025, 7, 1) => Some(Box::new(aoc_2025_7::part_1)),
+        (2025, 7, 2) => Some(Box::new(aoc_2025_7::part_2)),
+        (2025, 8, 1) => Some(Box::new(aoc_2025_8::part_1)),
+        (2025, 8, 2) => Some(Box::new(aoc_2025_8::part_2)),
+        (2025, 9, 1) => Some(Box::new(aoc_2025_9::part_1)),
+        (2025, 9, 2) => Some(Box::new(aoc_2025_9::part_2)),
+        (2025, 10, 1) => Some(Box::new(aoc_2025_10::part_1)),
+        (2025, 10, 2) => Some(Box::new(aoc_2025_10::part_2)),
+        (2025, 11, 1) => Some(Box::new(aoc_2025_11::part_1)),
+        (2025, 11, 2) => Some(Box::new(aoc_2025_11::part_2)),
+        (2025, 12, 1) => Some(Box::new(aoc_2025_12::part_1)),
         _ => None,
     }
 }
