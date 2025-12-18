@@ -1022,6 +1022,184 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc-2020-1"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools 0.14.0",
+]
+
+[[package]]
+name = "aoc-2020-10"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-11"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-12"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-13"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-14"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-15"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-16"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-17"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-18"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-19"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-2"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-20"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-21"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools 0.14.0",
+]
+
+[[package]]
+name = "aoc-2020-22"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-23"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-24"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-25"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-3"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-4"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-5"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-6"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-7"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-8"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2020-9"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools 0.14.0",
+]
+
+[[package]]
 name = "aoc-2025-1"
 version = "0.1.0"
 dependencies = [
@@ -1240,6 +1418,31 @@ dependencies = [
  "aoc-2019-7",
  "aoc-2019-8",
  "aoc-2019-9",
+ "aoc-2020-1",
+ "aoc-2020-10",
+ "aoc-2020-11",
+ "aoc-2020-12",
+ "aoc-2020-13",
+ "aoc-2020-14",
+ "aoc-2020-15",
+ "aoc-2020-16",
+ "aoc-2020-17",
+ "aoc-2020-18",
+ "aoc-2020-19",
+ "aoc-2020-2",
+ "aoc-2020-20",
+ "aoc-2020-21",
+ "aoc-2020-22",
+ "aoc-2020-23",
+ "aoc-2020-24",
+ "aoc-2020-25",
+ "aoc-2020-3",
+ "aoc-2020-4",
+ "aoc-2020-5",
+ "aoc-2020-6",
+ "aoc-2020-7",
+ "aoc-2020-8",
+ "aoc-2020-9",
  "aoc-2025-1",
  "aoc-2025-10",
  "aoc-2025-11",
