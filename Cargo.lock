@@ -1422,6 +1422,15 @@ name = "aoc-common-cli"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "aoc-common-router",
+ "clap",
+]
+
+[[package]]
+name = "aoc-common-router"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
  "aoc-2015-1",
  "aoc-2015-10",
  "aoc-2015-11",
@@ -1601,7 +1610,6 @@ dependencies = [
  "aoc-2025-7",
  "aoc-2025-8",
  "aoc-2025-9",
- "clap",
 ]
 
 [[package]]
@@ -3362,6 +3370,13 @@ name = "writeable"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9edde0db4769d2dc68579893f2306b26c6ecfbe0ef499b013d731b7b9247e0b9"
+
+[[package]]
+name = "xtask"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
 
 [[package]]
 name = "yoke"
