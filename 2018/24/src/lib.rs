@@ -11,7 +11,11 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, collections::HashMap, str::FromStr};
+    use std::{
+        cmp::{Ordering, Reverse},
+        collections::HashMap,
+        str::FromStr,
+    };
 
     use anyhow::{Result, anyhow};
 
@@ -283,7 +287,7 @@ mod solution {
     /// Arranges the given groups by attack order.
     fn attack_order(groups: &[Group]) -> Vec<GroupId> {
         let mut attack_order = groups.iter().collect::<Vec<_>>();
-        attack_order.sort_by(|a, b| b.initiative.cmp(&a.initiative));
+        attack_order.sort_by_key(|b| Reverse(b.initiative));
 
         attack_order.into_iter().map(|group| group.id).collect()
     }

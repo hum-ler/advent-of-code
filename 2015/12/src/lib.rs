@@ -126,10 +126,8 @@ mod solution {
                     ']' => brackets_nested_level -= 1,
                     '{' => parens_nested_level += 1,
                     '}' => parens_nested_level -= 1,
-                    ',' => {
-                        if brackets_nested_level == 0 && parens_nested_level == 0 {
-                            separator_indices.push(index);
-                        }
+                    ',' if brackets_nested_level == 0 && parens_nested_level == 0 => {
+                        separator_indices.push(index);
                     }
                     _ => {}
                 }

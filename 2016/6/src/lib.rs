@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::collections::HashMap;
+    use std::{cmp::Reverse, collections::HashMap};
 
     use anyhow::{Result, anyhow};
 
@@ -34,7 +34,7 @@ mod solution {
             .map(|freq| {
                 // Find the (first) most freq char.
                 let mut freq = freq.into_iter().collect::<Vec<_>>();
-                freq.sort_unstable_by(|a, b| b.1.cmp(&a.1));
+                freq.sort_unstable_by_key(|b| Reverse(b.1));
 
                 freq.first().map(|t| t.0)
             })
