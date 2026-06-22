@@ -97,26 +97,51 @@ fn init_solution(year: u16, day: u8) -> Result<()> {
     let src_dir = crate_dir.join("src");
     fs::create_dir_all(&src_dir)?;
 
-    // Copy template/lib.rs.
-    let template_path = root.join("template/lib.rs");
-    if template_path.exists() {
-        fs::copy(&template_path, src_dir.join("lib.rs"))?;
-    } else {
-        // Fallback dummy template.
-        let dummy = r#"use std::fmt::Display;
+    // Write day src/lib.rs solution template.
+    let template = r#"use std::fmt::Display;
 
 use anyhow::Result;
 
 pub fn part_1(input: &str) -> Result<Box<dyn Display>> {
-    todo!()
+    Ok(Box::new(solution::part_1(input)?))
 }
 
 pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
-    todo!()
+    Ok(Box::new(solution::part_2(input)?))
+}
+
+mod solution {
+    use anyhow::Result;
+
+    pub(super) fn part_1(input: &str) -> Result<i32> {
+        todo!()
+    }
+
+    pub(super) fn part_2(input: &str) -> Result<i32> {
+        todo!()
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn example_1() {
+            let input = "PLACEHOLDER";
+
+            assert_eq!(part_1(input).unwrap(), 0);
+        }
+
+        #[test]
+        fn example_2() {
+            let input = "PLACEHOLDER";
+
+            assert_eq!(part_2(input).unwrap(), 0);
+        }
+    }
 }
 "#;
-        fs::write(src_dir.join("lib.rs"), dummy)?;
-    }
+    fs::write(src_dir.join("lib.rs"), template)?;
 
     // Write day Cargo.toml.
     let cargo_toml = format!(

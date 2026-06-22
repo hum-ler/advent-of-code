@@ -36,13 +36,13 @@ cargo xtask 2026 1
 This command will:
 1. Create a new directory structure under `<YEAR>/<DAY>/src`.
 2. Generate the package's `Cargo.toml`.
-3. Copy the solution entry points from the `template/lib.rs` file to `<YEAR>/<DAY>/src/lib.rs`.
+3. Generate the solution entry points inside `<YEAR>/<DAY>/src/lib.rs` using an embedded solution template.
 4. Automatically register `"<YEAR>/*"` in the workspace root `Cargo.toml`'s members list if not already present.
 5. Automatically trigger **Sync Mode** to compile and route the new day.
 
 > **Tip: Handling Single-Part Puzzles (e.g. Day 25)**
 >
-> Since all initialised day crates copy from the template, a `pub fn part_2` is created by default. If a puzzle only has a single part:
+> Since all initialised day crates are created with a template containing a `pub fn part_2` by default, if a puzzle only has a single part:
 > 1. Delete (or comment out/rename) the `pub fn part_2` block inside your solution's `lib.rs` (e.g. `2024/25/src/lib.rs`).
 > 2. Run `cargo xtask` (Sync Mode).
 >
