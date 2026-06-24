@@ -1328,6 +1328,187 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc-2022-1"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-10"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-11"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-12"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "pathfinding",
+]
+
+[[package]]
+name = "aoc-2022-13"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-14"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-15"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-16"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools 0.14.0",
+ "pathfinding",
+]
+
+[[package]]
+name = "aoc-2022-17"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-18"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools 0.14.0",
+ "pathfinding",
+]
+
+[[package]]
+name = "aoc-2022-19"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-2"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-20"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-21"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-22"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-23"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-24"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "pathfinding",
+]
+
+[[package]]
+name = "aoc-2022-25"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-3"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-4"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-5"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-6"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-7"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-8"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2022-9"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
 name = "aoc-2025-1"
 version = "0.1.0"
 dependencies = [
@@ -1598,6 +1779,31 @@ dependencies = [
  "aoc-2021-7",
  "aoc-2021-8",
  "aoc-2021-9",
+ "aoc-2022-1",
+ "aoc-2022-10",
+ "aoc-2022-11",
+ "aoc-2022-12",
+ "aoc-2022-13",
+ "aoc-2022-14",
+ "aoc-2022-15",
+ "aoc-2022-16",
+ "aoc-2022-17",
+ "aoc-2022-18",
+ "aoc-2022-19",
+ "aoc-2022-2",
+ "aoc-2022-20",
+ "aoc-2022-21",
+ "aoc-2022-22",
+ "aoc-2022-23",
+ "aoc-2022-24",
+ "aoc-2022-25",
+ "aoc-2022-3",
+ "aoc-2022-4",
+ "aoc-2022-5",
+ "aoc-2022-6",
+ "aoc-2022-7",
+ "aoc-2022-8",
+ "aoc-2022-9",
  "aoc-2025-1",
  "aoc-2025-10",
  "aoc-2025-11",

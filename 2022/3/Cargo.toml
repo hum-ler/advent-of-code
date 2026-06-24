@@ -1,0 +1,7 @@
+[package]
+name = "aoc-2022-3"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
