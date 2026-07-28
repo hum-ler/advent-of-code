@@ -42,8 +42,8 @@ mod solution {
         for window in numbers.windows(preamble_size + 1) {
             let sums = window[0..preamble_size]
                 .iter()
-                .tuple_combinations()
-                .map(|(preamble_number_1, preamble_number_2)| preamble_number_1 + preamble_number_2)
+                .array_combinations()
+                .map(|[preamble_number_1, preamble_number_2]| preamble_number_1 + preamble_number_2)
                 .collect::<HashSet<_>>();
 
             if !sums.contains(&window[preamble_size]) {

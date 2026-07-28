@@ -25,8 +25,8 @@ mod solution {
 
         let distances = junction_boxes
             .iter()
-            .tuple_combinations()
-            .map(|(junction_box_1, junction_box_2)| {
+            .array_combinations()
+            .map(|[junction_box_1, junction_box_2]| {
                 (
                     (junction_box_1, junction_box_2),
                     distance(junction_box_1, junction_box_2),
@@ -72,8 +72,8 @@ mod solution {
 
         let distances = junction_boxes
             .iter()
-            .tuple_combinations()
-            .map(|(junction_box_1, junction_box_2)| {
+            .array_combinations()
+            .map(|[junction_box_1, junction_box_2]| {
                 (
                     (junction_box_1, junction_box_2),
                     distance(junction_box_1, junction_box_2),

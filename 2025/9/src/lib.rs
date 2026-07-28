@@ -21,8 +21,8 @@ mod solution {
 
         red_tiles
             .iter()
-            .tuple_combinations()
-            .map(|(tile, other)| area_of_rectangle_between_tiles(tile, other))
+            .array_combinations()
+            .map(|[tile, other]| area_of_rectangle_between_tiles(tile, other))
             .max()
             .context("Cannot find max area")
     }
@@ -100,12 +100,12 @@ mod solution {
 
         red_tiles
             .iter()
-            .tuple_combinations()
+            .array_combinations()
             .filter(
                 // Note that edges can be the same line (results in double-checking) or even overlap
                 // (the range will be empty, hence effectively, no check is performed). That does
                 // not affect the result.
-                |(tile, other)| match (tile.0.cmp(&other.0), tile.1.cmp(&other.1)) {
+                |[tile, other]| match (tile.0.cmp(&other.0), tile.1.cmp(&other.1)) {
                     (Ordering::Less, Ordering::Less) => {
                         // T-+
                         // | |
@@ -182,7 +182,7 @@ mod solution {
                     (Ordering::Equal, _) | (_, Ordering::Equal) => false,
                 },
             )
-            .map(|(tile, other)| area_of_rectangle_between_tiles(tile, other))
+            .map(|[tile, other]| area_of_rectangle_between_tiles(tile, other))
             .max()
             .context("Cannot find max confined area")
     }

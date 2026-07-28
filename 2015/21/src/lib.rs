@@ -160,7 +160,7 @@ mod solution {
         let rings = [(&EMPTY_INVENTORY, &EMPTY_INVENTORY)]
             .into_iter()
             .chain(RINGS.iter().map(|ring| (ring, &EMPTY_INVENTORY)))
-            .chain(RINGS.iter().tuple_combinations());
+            .chain(RINGS.iter().array_combinations().map(|[a, b]| (a, b)));
 
         WEAPONS
             .iter()

@@ -90,8 +90,8 @@ mod solution {
 
         let distances = checkpoints
             .iter()
-            .tuple_combinations()
-            .map(|((checkpoint_1, pos_1), (checkpoint_2, pos_2))| {
+            .array_combinations()
+            .map(|[(checkpoint_1, pos_1), (checkpoint_2, pos_2)]| {
                 let Some(distance) = shortest_distance(*pos_1, *pos_2, &grid) else {
                     return Err(anyhow!(
                         "Cannot find shortest distance from {:?} to {:?}",

@@ -20,10 +20,10 @@ mod solution {
             .map(str::parse::<u32>)
             .collect::<Result<Vec<_>, _>>()?;
 
-        let Some((entry_1, entry_2)) = entries
+        let Some([entry_1, entry_2]) = entries
             .iter()
-            .tuple_combinations()
-            .find(|&(entry_1, entry_2)| *entry_1 + *entry_2 == 2020)
+            .array_combinations()
+            .find(|&[entry_1, entry_2]| *entry_1 + *entry_2 == 2020)
         else {
             bail!("Cannot find entries that add up to 2020");
         };
@@ -37,10 +37,10 @@ mod solution {
             .map(str::parse::<u32>)
             .collect::<Result<Vec<_>, _>>()?;
 
-        let Some((entry_1, entry_2, entry_3)) = entries
+        let Some([entry_1, entry_2, entry_3]) = entries
             .iter()
-            .tuple_combinations()
-            .find(|&(entry_1, entry_2, entry_3)| *entry_1 + *entry_2 + *entry_3 == 2020)
+            .array_combinations()
+            .find(|&[entry_1, entry_2, entry_3]| *entry_1 + *entry_2 + *entry_3 == 2020)
         else {
             bail!("Cannot find entries that add up to 2020");
         };

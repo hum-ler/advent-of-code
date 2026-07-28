@@ -28,7 +28,7 @@ mod solution {
     }
 
     pub(super) fn part_2(input: &str) -> Result<String> {
-        if let Some(common_letters) = input.lines().tuple_combinations().find_map(|(id, other)| {
+        if let Some(common_letters) = input.lines().array_combinations().find_map(|[id, other]| {
             exactly_one_difference(id, other).map(|pos| {
                 let mut common_letters = String::from(id);
                 common_letters.remove(pos);

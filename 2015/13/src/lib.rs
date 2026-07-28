@@ -117,8 +117,8 @@ mod solution {
         directional_costs: &Costs,
     ) -> Result<Costs> {
         ids.iter()
-            .tuple_combinations()
-            .map(|(&id_1, &id_2)| {
+            .array_combinations()
+            .map(|[&id_1, &id_2]| {
                 let cost_1_to_2 = directional_costs.get(&(id_1, id_2)).with_context(|| {
                     format!("Cannot get directional cost from {} to {}", id_1, id_2)
                 })?;

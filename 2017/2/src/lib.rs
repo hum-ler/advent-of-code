@@ -46,7 +46,7 @@ mod solution {
         spreadsheet
             .into_iter()
             .map(|row| {
-                row.into_iter().tuple_combinations().find_map(|(a, b)| {
+                row.into_iter().array_combinations().find_map(|[a, b]| {
                     if a.is_multiple_of(b) {
                         Some(a / b)
                     } else if b.is_multiple_of(a) {

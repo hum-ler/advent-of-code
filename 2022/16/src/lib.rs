@@ -43,8 +43,8 @@ mod solution {
             .valves_left
             .iter()
             .chain(iter::once(&"AA"))
-            .tuple_combinations()
-            .filter_map(|(valve, other)| {
+            .array_combinations()
+            .filter_map(|[valve, other]| {
                 find_travel_time(valve, other, &valves)
                     .map(|cost| [((*valve, *other), cost), ((*other, *valve), cost)])
             })
@@ -82,8 +82,8 @@ mod solution {
             .valves_left
             .iter()
             .chain(iter::once(&"AA"))
-            .tuple_combinations()
-            .filter_map(|(valve, other)| {
+            .array_combinations()
+            .filter_map(|[valve, other]| {
                 find_travel_time(valve, other, &valves)
                     .map(|cost| [((*valve, *other), cost), ((*other, *valve), cost)])
             })
@@ -123,8 +123,8 @@ mod solution {
         let travel_times = valves_left
             .iter()
             .chain(iter::once(&"AA"))
-            .tuple_combinations()
-            .filter_map(|(valve, other)| {
+            .array_combinations()
+            .filter_map(|[valve, other]| {
                 find_travel_time(valve, other, &valves)
                     .map(|cost| [((*valve, *other), cost), ((*other, *valve), cost)])
             })

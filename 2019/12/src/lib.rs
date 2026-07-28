@@ -123,8 +123,8 @@ mod solution {
     fn step(moons: &mut Moons) {
         // Apply gravity.
         (0..MOON_COUNT)
-            .tuple_combinations()
-            .for_each(|(index_1, index_2)| {
+            .array_combinations()
+            .for_each(|[index_1, index_2]| {
                 match moons[index_1].pos.x.cmp(&moons[index_2].pos.x) {
                     Ordering::Less => {
                         moons[index_1].velocity.x += 1;
@@ -189,9 +189,9 @@ mod solution {
         loop {
             // Apply gravity.
             (0..MOON_COUNT)
-                .tuple_combinations()
+                .array_combinations()
                 .for_each(
-                    |(index_1, index_2)| match axis_pos[index_1].cmp(&axis_pos[index_2]) {
+                    |[index_1, index_2]| match axis_pos[index_1].cmp(&axis_pos[index_2]) {
                         Ordering::Less => {
                             axis_velocity[index_1] += 1;
                             axis_velocity[index_2] -= 1;

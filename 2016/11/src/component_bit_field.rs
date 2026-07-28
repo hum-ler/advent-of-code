@@ -108,7 +108,7 @@ pub(crate) fn combos(components: u16) -> impl Iterator<Item = u16> {
     components.clone().into_iter().chain(
         components
             .into_iter()
-            .tuple_combinations()
-            .map(|(component_1, component_2)| component_1 | component_2),
+            .array_combinations()
+            .map(|[component_1, component_2]| component_1 | component_2),
     )
 }
