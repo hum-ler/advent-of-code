@@ -1,0 +1,9 @@
+[package]
+name = "aoc-2023-25"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
+itertools.workspace = true
+nalgebra.workspace = true

@@ -1552,6 +1552,188 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc-2023-1"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-10"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-11"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools",
+]
+
+[[package]]
+name = "aoc-2023-12"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-13"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-14"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-15"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-16"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-17"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "pathfinding",
+]
+
+[[package]]
+name = "aoc-2023-18"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-19"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-2"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-20"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-21"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-22"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-23"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-24"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools",
+ "nalgebra",
+]
+
+[[package]]
+name = "aoc-2023-25"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools",
+ "nalgebra",
+]
+
+[[package]]
+name = "aoc-2023-3"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-4"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-5"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-6"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-7"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "itertools",
+]
+
+[[package]]
+name = "aoc-2023-8"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
+name = "aoc-2023-9"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
 name = "aoc-2025-1"
 version = "0.1.0"
 dependencies = [
@@ -1854,6 +2036,31 @@ dependencies = [
  "aoc-2022-7",
  "aoc-2022-8",
  "aoc-2022-9",
+ "aoc-2023-1",
+ "aoc-2023-10",
+ "aoc-2023-11",
+ "aoc-2023-12",
+ "aoc-2023-13",
+ "aoc-2023-14",
+ "aoc-2023-15",
+ "aoc-2023-16",
+ "aoc-2023-17",
+ "aoc-2023-18",
+ "aoc-2023-19",
+ "aoc-2023-2",
+ "aoc-2023-20",
+ "aoc-2023-21",
+ "aoc-2023-22",
+ "aoc-2023-23",
+ "aoc-2023-24",
+ "aoc-2023-25",
+ "aoc-2023-3",
+ "aoc-2023-4",
+ "aoc-2023-5",
+ "aoc-2023-6",
+ "aoc-2023-7",
+ "aoc-2023-8",
+ "aoc-2023-9",
  "aoc-2025-1",
  "aoc-2025-10",
  "aoc-2025-11",
@@ -1926,9 +2133,9 @@ dependencies = [
 
 [[package]]
 name = "clap"
-version = "4.6.4"
+version = "4.6.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d91e0c145792ef73a6ad36d27c75ac09f1832222a3c209689d90f534685ee5b7"
+checksum = "301b56658598e48f3648647ac6fc887be7e7108eddfa4e9b63fcf3ec58c0cadf"
 dependencies = [
  "clap_builder",
  "clap_derive",
@@ -1936,9 +2143,9 @@ dependencies = [
 
 [[package]]
 name = "clap_builder"
-version = "4.6.2"
+version = "4.6.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f09628afdcc538b57f3c6341e9c8e9970f18e4a481690a64974d7023bd33548b"
+checksum = "94a65403d1a1bd28f7dc68eb8506e8874808ee5eecb59298de588e2e1407a078"
 dependencies = [
  "anstream",
  "anstyle",
