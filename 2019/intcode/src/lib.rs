@@ -1,5 +1,6 @@
 use std::{
     collections::HashMap,
+    mem,
     str::FromStr,
     sync::mpsc::{self, Receiver, Sender},
 };
@@ -77,8 +78,8 @@ impl Intcode {
         self.input_stream = Some(input_stream);
         self.output_stream = Some(output_stream);
 
-        let input_array = self.input_array.drain(0..).collect();
-        let output_array = self.output_array.drain(0..).collect();
+        let input_array = mem::take(&mut self.input_array);
+        let output_array = mem::take(&mut self.output_array);
 
         (input_array, output_array)
     }

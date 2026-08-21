@@ -1,3 +1,5 @@
+#![allow(clippy::single_range_in_vec_init)]
+
 use std::fmt::Display;
 
 use anyhow::Result;
