@@ -6,4 +6,4 @@ edition = "2024"
 [dependencies]
 anyhow.workspace = true
 itertools.workspace = true
-nalgebra = "0.35.0"
+nalgebra.workspace = true
