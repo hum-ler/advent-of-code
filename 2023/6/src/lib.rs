@@ -75,15 +75,15 @@ mod solution {
         let total_time = total_time as f64;
         let record_distance = record_distance as f64;
 
-        let mut t_1 = (total_time - (total_time * total_time - 4. * record_distance).sqrt()) / 2.;
-        let mut t_2 = (total_time + (total_time * total_time - 4. * record_distance).sqrt()) / 2.;
+        let mut t_1 = (total_time - (total_time * total_time - 4.0 * record_distance).sqrt()) / 2.0;
+        let mut t_2 = (total_time + (total_time * total_time - 4.0 * record_distance).sqrt()) / 2.0;
 
         // If the roots are ints, we need to actually beat the record.
         if (t_1 - t_1.round()).abs() < f64::EPSILON {
-            t_1 += 1.;
+            t_1 += 1.0;
         }
         if (t_2 - t_2.round()).abs() < f64::EPSILON {
-            t_2 -= 1.;
+            t_2 -= 1.0;
         }
 
         t_2.floor() as usize - t_1.ceil() as usize + 1

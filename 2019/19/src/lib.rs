@@ -52,9 +52,9 @@ mod solution {
         //   =>       y = y_right = -99 m_right (m_left + 1) / (m_right - m_left)
 
         let range_at_500 = get_range_at_y(&intcode, 0, 500)?;
-        let m_left = 500. / *range_at_500.start() as f64;
-        let m_right = 500. / *range_at_500.end() as f64;
-        let x_right = -99. * (m_left + 1.) / (m_right - m_left) - 100.;
+        let m_left = 500.0 / *range_at_500.start() as f64;
+        let m_right = 500.0 / *range_at_500.end() as f64;
+        let x_right = -99.0 * (m_left + 1.0) / (m_right - m_left) - 100.0;
         let y_right = m_right * x_right;
 
         // Give ourselves a bit of buffer and then test each row one by one.

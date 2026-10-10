@@ -31,7 +31,7 @@ mod solution {
         //   y = P_0.y + t_0 * v_0.y
         // where lower_bound <= x, y <= upper_bound.
 
-        find_x_y_collisions(input, (200000000000000.0..=400000000000000.).into())
+        find_x_y_collisions(input, (200000000000000.0..=400000000000000.0).into())
     }
 
     pub(super) fn part_2(input: &str) -> Result<i64> {
@@ -150,7 +150,7 @@ mod solution {
 
         #[test]
         fn example_1() {
-            assert_eq!(find_x_y_collisions(INPUT, (7.0..=27.).into()).unwrap(), 2);
+            assert_eq!(find_x_y_collisions(INPUT, (7.0..=27.0).into()).unwrap(), 2);
         }
 
         #[test]
