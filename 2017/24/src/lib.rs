@@ -14,10 +14,9 @@ mod solution {
     use std::{
         cmp::{Ordering, max},
         collections::HashSet,
-        str::FromStr,
     };
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let components = input
@@ -43,12 +42,12 @@ mod solution {
         port_2: u8,
     }
 
-    impl FromStr for Component {
+    impl std::str::FromStr for Component {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let Some((port_1, port_2)) = s.split_once('/') else {
-                return Err(anyhow!("Cannot split input into ports: {}", s));
+                bail!("Cannot split input into ports: {}", s);
             };
 
             let port_1 = port_1.parse()?;

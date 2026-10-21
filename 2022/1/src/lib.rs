@@ -11,13 +11,11 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::cmp::Reverse;
-
     use anyhow::{Context, Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let calories = input
-            .split("\n\n")
+            .split_terminator("\n\n")
             .map(|food| food.lines().map(str::parse::<u32>).sum::<Result<u32, _>>())
             .collect::<Result<Vec<_>, _>>()?;
 
@@ -29,14 +27,14 @@ mod solution {
 
     pub(super) fn part_2(input: &str) -> Result<u32> {
         let mut calories = input
-            .split("\n\n")
+            .split_terminator("\n\n")
             .map(|food| food.lines().map(str::parse::<u32>).sum::<Result<u32, _>>())
             .collect::<Result<Vec<_>, _>>()?;
         if calories.len() < 3 {
             bail!("Not enough elves, calories must be len 3 or longer");
         }
 
-        calories.sort_unstable_by_key(|&a| Reverse(a));
+        calories.sort_unstable_by_key(|&a| std::cmp::Reverse(a));
 
         Ok(calories.into_iter().take(3).sum())
     }

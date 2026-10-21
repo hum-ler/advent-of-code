@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::{
         collections::{HashMap, HashSet},
-        ops::RangeInclusive,
+        range::RangeInclusive,
     };
 
     use anyhow::{Result, anyhow, bail};
@@ -152,10 +152,10 @@ perfumes: 1";
                 let quantity = quantity.parse()?;
 
                 match characteristic {
-                    "cats" | "trees" => Ok((characteristic, quantity + 1..=u32::MAX)),
+                    "cats" | "trees" => Ok((characteristic, (quantity + 1..=u32::MAX).into())),
                     "pomeranians" | "goldfish" => {
                         if quantity > 0 {
-                            Ok((characteristic, 0..=quantity - 1))
+                            Ok((characteristic, (0..=quantity - 1).into()))
                         } else {
                             Err(anyhow!(
                                 "Invalid quantity for characteristic: {}",
@@ -163,7 +163,7 @@ perfumes: 1";
                             ))
                         }
                     }
-                    _ => Ok((characteristic, quantity..=quantity)),
+                    _ => Ok((characteristic, (quantity..=quantity).into())),
                 }
             })
             .collect()

@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         let numbers = input
@@ -37,7 +37,7 @@ mod solution {
 
     fn sum_metadata_helper(numbers: &[usize]) -> Result<(usize, &[usize])> {
         if numbers.len() < 2 {
-            return Err(anyhow!("Invalid header"));
+            bail!("Invalid header");
         }
 
         let children_count = numbers[0];
@@ -55,7 +55,7 @@ mod solution {
 
         // Add self metadata.
         if numbers.len() < metadata_len {
-            return Err(anyhow!("Invalid metadata"));
+            bail!("Invalid metadata");
         }
         metadata_sum += numbers.iter().take(metadata_len).sum::<usize>();
 
@@ -69,7 +69,7 @@ mod solution {
 
     fn value_helper(numbers: &[usize]) -> Result<(usize, &[usize])> {
         if numbers.len() < 2 {
-            return Err(anyhow!("Invalid header"));
+            bail!("Invalid header");
         }
 
         let children_count = numbers[0];
@@ -87,7 +87,7 @@ mod solution {
 
         // Determine value.
         if numbers.len() < metadata_len {
-            return Err(anyhow!("Invalid metadata"));
+            bail!("Invalid metadata");
         }
         let value = if children_count > 0 {
             numbers

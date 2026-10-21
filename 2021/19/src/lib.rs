@@ -95,7 +95,7 @@ mod solution {
         // Set Scanner 0 as reference.
         if let Some(scanner_0) = scanners.get_mut(0) {
             scanner_0.transform = Some(IDENTITY);
-        };
+        }
 
         // Get the transformation for every scanner based on some scanner that already has a
         // transformation.

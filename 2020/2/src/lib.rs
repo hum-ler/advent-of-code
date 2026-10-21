@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::ops::RangeInclusive;
+    use std::range::RangeInclusive;
 
     use anyhow::{Result, bail};
 
@@ -64,13 +64,13 @@ mod solution {
                 bail!("Cannot extract letter from input: {}", letter);
             };
 
-            let Some((start, end)) = letter_count.split_once('-') else {
-                bail!("Cannot split input into start and end: {}", letter_count);
+            let Some((start, last)) = letter_count.split_once('-') else {
+                bail!("Cannot split input into start and last: {}", letter_count);
             };
 
             let start = start.parse()?;
-            let end = end.parse()?;
-            let letter_count_or_pos = start..=end;
+            let last = last.parse()?;
+            let letter_count_or_pos = (start..=last).into();
 
             Ok(Self {
                 letter_count_or_pos,
@@ -92,17 +92,15 @@ mod solution {
         }
 
         fn contains_letter_at_pos(&self) -> bool {
-            let char_at_first_pos = if *self.letter_count_or_pos.start() > 0 {
+            let char_at_first_pos = if self.letter_count_or_pos.start > 0 {
                 self.password
                     .chars()
-                    .nth(self.letter_count_or_pos.start() - 1)
+                    .nth(self.letter_count_or_pos.start - 1)
             } else {
                 None
             };
-            let char_at_second_pos = if *self.letter_count_or_pos.end() > 0 {
-                self.password
-                    .chars()
-                    .nth(self.letter_count_or_pos.end() - 1)
+            let char_at_second_pos = if self.letter_count_or_pos.last > 0 {
+                self.password.chars().nth(self.letter_count_or_pos.last - 1)
             } else {
                 None
             };

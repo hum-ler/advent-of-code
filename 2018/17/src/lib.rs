@@ -11,13 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::{max, min},
-        collections::HashSet,
-        ops::RangeInclusive,
-    };
+    use std::{collections::HashSet, range::RangeInclusive};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -29,7 +25,7 @@ mod solution {
         let mut flowing_water = HashSet::new();
         let mut pooled_water = HashSet::new();
         simulate(
-            (500, y_range.start() - 1),
+            (500, y_range.start - 1),
             &clay,
             &mut flowing_water,
             &mut pooled_water,
@@ -47,7 +43,7 @@ mod solution {
         let mut pooled_water = HashSet::new();
 
         simulate(
-            (500, y_range.start() - 1),
+            (500, y_range.start - 1),
             &clay,
             &mut flowing_water,
             &mut pooled_water,
@@ -67,11 +63,11 @@ mod solution {
                 if line.starts_with("x=") {
                     let Some((x, y)) = line.strip_prefix("x=").and_then(|s| s.split_once(", y="))
                     else {
-                        return Err(anyhow!("Cannot split input into x and y: {}", line));
+                        bail!("Cannot split input into x and y: {}", line);
                     };
 
                     let Some((start, end)) = y.split_once("..") else {
-                        return Err(anyhow!("Cannot split input into start and end: {}", y));
+                        bail!("Cannot split input into start and end: {}", y);
                     };
 
                     let x = x.parse()?;
@@ -82,11 +78,11 @@ mod solution {
                 } else if line.starts_with("y=") {
                     let Some((y, x)) = line.strip_prefix("y=").and_then(|s| s.split_once(", x="))
                     else {
-                        return Err(anyhow!("Cannot split input into y and x: {}", line));
+                        bail!("Cannot split input into y and x: {}", line);
                     };
 
                     let Some((start, end)) = x.split_once("..") else {
-                        return Err(anyhow!("Cannot split input into start and end: {}", y));
+                        bail!("Cannot split input into start and end: {}", y);
                     };
 
                     let y = y.parse()?;
@@ -104,11 +100,11 @@ mod solution {
 
     /// Finds the range of y values that matter.
     fn y_range_inclusive(clay: &HashSet<Pos>) -> RangeInclusive<usize> {
-        let (start, end) = clay.iter().fold((usize::MAX, usize::MIN), |acc, pos| {
-            (min(acc.0, pos.1), max(acc.1, pos.1))
+        let (start, last) = clay.iter().fold((usize::MAX, usize::MIN), |acc, pos| {
+            (std::cmp::min(acc.0, pos.1), std::cmp::max(acc.1, pos.1))
         });
 
-        start..=end
+        (start..=last).into()
     }
 
     fn simulate(
@@ -120,13 +116,7 @@ mod solution {
     ) {
         let mut drops = vec![from];
         while let Some(pos) = drops.pop() {
-            drops.extend(drop(
-                pos,
-                clay,
-                flowing_water,
-                pooled_water,
-                y_range.clone(),
-            ));
+            drops.extend(drop(pos, clay, flowing_water, pooled_water, y_range));
         }
 
         // Flowing water may be replaced by pooled water in later drops.
@@ -158,7 +148,7 @@ mod solution {
                 y -= 1;
 
                 // (x, y) can go above from, check that y stays within range.
-                if y < y_range.start() - 1 {
+                if y < y_range.start - 1 {
                     unreachable!("y is out of bounds: {}", y);
                 }
 

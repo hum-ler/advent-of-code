@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{iter, str::FromStr};
-
     use anyhow::{Context, Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
@@ -44,7 +42,7 @@ mod solution {
         total_cups: usize,
     }
 
-    impl FromStr for Cups {
+    impl std::str::FromStr for Cups {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -110,7 +108,7 @@ mod solution {
                     self.total_cups + 1
                 } else {
                     prior_next_cup
-                }
+                };
             }
 
             // The last cup should loop back to current_cup.
@@ -150,7 +148,7 @@ mod solution {
         //
         // The first element of the output, if len > 0, is always from_cup.
         fn seq(&self, from_cup: usize, len: usize) -> Vec<usize> {
-            iter::successors(Some(from_cup), |cup| Some(self.next_cup[*cup]))
+            std::iter::successors(Some(from_cup), |cup| Some(self.next_cup[*cup]))
                 .take(len)
                 .collect()
         }

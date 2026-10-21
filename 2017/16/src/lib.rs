@@ -11,12 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        collections::{HashMap, VecDeque},
-        str::FromStr,
-    };
+    use std::collections::{HashMap, VecDeque};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let dance_moves = input
@@ -42,17 +39,17 @@ mod solution {
         Partner(u8, u8),
     }
 
-    impl FromStr for DanceMove {
+    impl std::str::FromStr for DanceMove {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             if !s.is_ascii() {
-                return Err(anyhow!("Invalid input (not ASCII): {}", s));
+                bail!("Invalid input (not ASCII): {}", s);
             }
 
             if s.starts_with('s') {
                 let Some(size) = s.strip_prefix('s') else {
-                    return Err(anyhow!("Cannot extract size from input: {}", s));
+                    bail!("Cannot extract size from input: {}", s);
                 };
 
                 let size = size.parse()?;
@@ -60,7 +57,7 @@ mod solution {
                 Ok(Self::Spin(size))
             } else if s.starts_with('x') {
                 let Some((a, b)) = s.strip_prefix('x').and_then(|s| s.split_once('/')) else {
-                    return Err(anyhow!("Cannot split input into A and B: {}", s));
+                    bail!("Cannot split input into A and B: {}", s);
                 };
 
                 let a = a.parse()?;
@@ -69,14 +66,14 @@ mod solution {
                 Ok(Self::Exchange(a, b))
             } else if s.starts_with('p') {
                 let Some((a, b)) = s.strip_prefix('p').and_then(|s| s.split_once('/')) else {
-                    return Err(anyhow!("Cannot split input into A and B: {}", s));
+                    bail!("Cannot split input into A and B: {}", s);
                 };
 
                 let Some(a) = a.bytes().next() else {
-                    return Err(anyhow!("Cannot get value of A: {}", a));
+                    bail!("Cannot get value of A: {}", a);
                 };
                 let Some(b) = b.bytes().next() else {
-                    return Err(anyhow!("Cannot get value of B: {}", b));
+                    bail!("Cannot get value of B: {}", b);
                 };
 
                 Ok(Self::Partner(a, b))
@@ -91,33 +88,29 @@ mod solution {
             match self {
                 Self::Spin(size) => {
                     if *size > programs.len() {
-                        return Err(anyhow!(
-                            "Invalid size for programs ({}): {}",
-                            programs.len(),
-                            size,
-                        ));
+                        bail!("Invalid size for programs ({}): {}", programs.len(), size,);
                     }
 
                     programs.rotate_right(*size);
                 }
                 Self::Exchange(a, b) => {
                     if *a > programs.len() || *b > programs.len() {
-                        return Err(anyhow!(
+                        bail!(
                             "Invalid indices into programs ({}): {}, {}",
                             programs.len(),
                             a,
                             b,
-                        ));
+                        );
                     }
 
                     programs.swap(*a, *b);
                 }
                 Self::Partner(a, b) => {
                     let Some(a) = programs.iter().position(|program| program == a) else {
-                        return Err(anyhow!("Cannot find pos of a: {}", *a as char));
+                        bail!("Cannot find pos of a: {}", *a as char);
                     };
                     let Some(b) = programs.iter().position(|program| program == b) else {
-                        return Err(anyhow!("Cannot find pos of b: {}", *b as char));
+                        bail!("Cannot find pos of b: {}", *b as char);
                     };
 
                     programs.swap(a, b);
@@ -130,7 +123,7 @@ mod solution {
 
     fn dance(size: usize, cycles: usize, dance_moves: &[DanceMove]) -> Result<String> {
         if size > 26 {
-            return Err(anyhow!("Size exceeds lowercase letters: {}", size));
+            bail!("Size exceeds lowercase letters: {}", size);
         }
 
         let mut programs = VecDeque::from_iter((b'a'..=b'z').take(size));

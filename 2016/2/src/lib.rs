@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let mut keypad = SquareKeypad::new();
@@ -73,7 +73,7 @@ mod solution {
                     'D' if self.pos.0 < 2 => self.pos = (self.pos.0 + 1, self.pos.1),
                     'L' if self.pos.1 > 0 => self.pos = (self.pos.0, self.pos.1 - 1),
                     'U' | 'R' | 'D' | 'L' => {}
-                    _ => return Err(anyhow!("Invalid direction: {}", direction)),
+                    _ => bail!("Invalid direction: {}", direction),
                 }
 
                 Ok(())
@@ -114,7 +114,7 @@ mod solution {
                     ('D', ..3, 1 | 3) | ('D', ..4, 2) => self.pos = (self.pos.0 + 1, self.pos.1),
                     ('L', 1 | 3, 2..) | ('L', 2, 1..) => self.pos = (self.pos.0, self.pos.1 - 1),
                     ('U', _, _) | ('R', _, _) | ('D', _, _) | ('L', _, _) => {}
-                    _ => return Err(anyhow!("Invalid direction: {}", direction)),
+                    _ => bail!("Invalid direction: {}", direction),
                 }
 
                 Ok(())

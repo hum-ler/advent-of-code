@@ -11,9 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         // See https://en.wikipedia.org/wiki/Chinese_remainder_theorem.
@@ -90,7 +88,7 @@ mod solution {
         time_to_reach_disc: u32,
     }
 
-    impl FromStr for Disc {
+    impl std::str::FromStr for Disc {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -99,13 +97,19 @@ mod solution {
                 .and_then(|s| s.strip_suffix('.'))
                 .and_then(|s| s.split_once(" has "))
             else {
-                return Err(anyhow!(""));
+                bail!(
+                    "Cannot split input into time to reach disc and positions: {}",
+                    s
+                );
             };
 
             let Some((positions, pos_at_time_0)) =
                 pos.split_once(" positions; at time=0, it is at position ")
             else {
-                return Err(anyhow!(""));
+                bail!(
+                    "Cannot split input into positions and position at time 0: {}",
+                    pos
+                );
             };
 
             let positions = positions.parse()?;

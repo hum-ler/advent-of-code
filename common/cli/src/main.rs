@@ -1,8 +1,4 @@
-use std::{
-    fs::File,
-    io::{self, BufReader, Read},
-    path::PathBuf,
-};
+use std::{fs::File, io::Read, path::PathBuf};
 
 use anyhow::{Result, bail};
 use clap::Parser;
@@ -26,7 +22,7 @@ struct Args {
 ///
 /// Use this to get rid of empty lines at the beginning and the end of multi-line input.
 fn trim_newlines(input: &str) -> &str {
-    input.trim_start_matches("\n").trim_end_matches("\n")
+    input.trim_start_matches('\n').trim_end_matches('\n')
 }
 
 /// Maps the given year-day-part combination to the solution to execute.
@@ -46,7 +42,7 @@ fn read_input_to_string(input_file: Option<PathBuf>, fallback_file: PathBuf) -> 
         Box::new(File::open(fallback_file)?)
     } else {
         eprintln!("Reading input from stdin");
-        Box::new(BufReader::new(io::stdin().lock()))
+        Box::new(std::io::BufReader::new(std::io::stdin().lock()))
     };
     reader.read_to_string(&mut buffer)?;
 

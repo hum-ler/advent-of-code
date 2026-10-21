@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::VecDeque, fmt::Display, str::FromStr};
+    use std::collections::VecDeque;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         // We have to go through all the instructions (at least until the last Instruction::Rect)
@@ -38,14 +38,14 @@ mod solution {
         RotateCol(usize, usize),
     }
 
-    impl FromStr for Instruction {
+    impl std::str::FromStr for Instruction {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             if s.starts_with("rect ") {
                 let Some((width, height)) = s.strip_prefix("rect ").and_then(|s| s.split_once('x'))
                 else {
-                    return Err(anyhow!("Cannot split input into width and height: {}", s));
+                    bail!("Cannot split input into width and height: {}", s);
                 };
 
                 let width = width.parse()?;
@@ -57,7 +57,7 @@ mod solution {
                     .strip_prefix("rotate row y=")
                     .and_then(|s| s.split_once(" by "))
                 else {
-                    return Err(anyhow!("Cannot split input into row and size: {}", s));
+                    bail!("Cannot split input into row and size: {}", s);
                 };
 
                 let row = row.parse()?;
@@ -69,7 +69,7 @@ mod solution {
                     .strip_prefix("rotate column x=")
                     .and_then(|s| s.split_once(" by "))
                 else {
-                    return Err(anyhow!("Cannot split input into col and size: {}", s));
+                    bail!("Cannot split input into col and size: {}", s);
                 };
 
                 let col = col.parse()?;
@@ -87,10 +87,10 @@ mod solution {
             match self {
                 Instruction::Rect(width, height) => {
                     if *width > screen.width {
-                        return Err(anyhow!("Invalid width: {}", width));
+                        bail!("Invalid width: {}", width);
                     }
                     if *height > screen.height {
-                        return Err(anyhow!("Invalid height: {}", height));
+                        bail!("Invalid height: {}", height);
                     }
 
                     for row in 0..*height {
@@ -101,14 +101,14 @@ mod solution {
                 }
                 Instruction::RotateRow(row, size) => {
                     if *row >= screen.height {
-                        return Err(anyhow!("Invalid row: {}", row));
+                        bail!("Invalid row: {}", row);
                     }
 
                     screen.pixels[*row].rotate_right(*size);
                 }
                 Instruction::RotateCol(col, size) => {
                     if *col >= screen.width {
-                        return Err(anyhow!("Invalid col: {}", col));
+                        bail!("Invalid col: {}", col);
                     }
 
                     let mut snapshot = (0..screen.height)
@@ -137,7 +137,7 @@ mod solution {
         height: usize,
     }
 
-    impl Display for Screen {
+    impl std::fmt::Display for Screen {
         fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
             for (row, pixels) in self.pixels.iter().enumerate() {
                 for pixel in pixels {

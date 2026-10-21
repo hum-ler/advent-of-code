@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{array, collections::HashSet, str::FromStr};
+    use std::collections::HashSet;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         let (op_tests, _) = parse_input_into_op_tests_and_program(input)?;
@@ -133,13 +133,13 @@ mod solution {
         after: Registers,
     }
 
-    impl FromStr for OpTest {
+    impl std::str::FromStr for OpTest {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let lines = s.lines().collect::<Vec<_>>();
             if lines.len() != 3 {
-                return Err(anyhow!("Invalid op test: {}", s));
+                bail!("Invalid op test: {}", s);
             }
 
             let Some(before) = lines[0]
@@ -151,10 +151,7 @@ mod solution {
                         .collect::<Result<Vec<_>, _>>()
                 })
             else {
-                return Err(anyhow!(
-                    "Cannot split input into before registers: {}",
-                    lines[0]
-                ));
+                bail!("Cannot split input into before registers: {}", lines[0]);
             };
             let before = vec_to_array_4(before?)?;
 
@@ -174,10 +171,7 @@ mod solution {
                         .collect::<Result<Vec<_>, _>>()
                 })
             else {
-                return Err(anyhow!(
-                    "Cannot split input into after registers: {}",
-                    lines[2]
-                ));
+                bail!("Cannot split input into after registers: {}", lines[2]);
             };
             let after = vec_to_array_4(after?)?;
 
@@ -224,7 +218,7 @@ mod solution {
     /// Converts a Vec of len 4 into an array.
     fn vec_to_array_4(v: Vec<usize>) -> Result<[usize; 4]> {
         if v.len() != 4 {
-            return Err(anyhow!("Invalid vec len: {}", v.len()));
+            bail!("Invalid vec len: {}", v.len());
         }
 
         let mut a = [0; 4];
@@ -283,7 +277,7 @@ mod solution {
             .collect::<Vec<_>>();
         opcodes_to_ops.sort_by_key(|t| t.0);
 
-        array::from_fn(|index| opcodes_to_ops[index].1)
+        std::array::from_fn(|index| opcodes_to_ops[index].1)
     }
 
     #[cfg(test)]

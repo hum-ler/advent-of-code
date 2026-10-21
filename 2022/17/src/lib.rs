@@ -11,10 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::max,
-        collections::{HashMap, HashSet},
-    };
+    use std::collections::{HashMap, HashSet};
 
     use anyhow::{Context, Result, anyhow};
 
@@ -182,7 +179,7 @@ mod solution {
             positions.into_iter().for_each(|pos| {
                 self.max_height = self
                     .max_height
-                    .map(|height| max(height, pos.1))
+                    .map(|height| std::cmp::max(height, pos.1))
                     .or(Some(pos.1));
 
                 self.obstacles.insert(pos);
@@ -276,7 +273,7 @@ mod solution {
                     Some((shape_count - 1 - count) / cycle_len * cycle_height_increment);
 
                 break;
-            };
+            }
 
             *history
                 .entry((shape_index, push_index, checksum))

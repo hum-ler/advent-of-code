@@ -7,7 +7,7 @@ pub fn part_1(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         let points = parse_input_into_points(input)?;
@@ -57,7 +57,7 @@ mod solution {
                     .map(str::parse)
                     .collect::<Result<Vec<_>, _>>()?;
                 if point.len() != 4 {
-                    return Err(anyhow!("Invalid point: {}", line));
+                    bail!("Invalid point: {}", line);
                 }
 
                 Ok((point[0], point[1], point[2], point[3]))

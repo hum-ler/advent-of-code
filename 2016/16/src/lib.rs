@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let data = bits_from_str(input)?;
@@ -67,7 +67,7 @@ mod solution {
     /// Calculates checksum for given data.
     fn checksum(mut data: Vec<bool>) -> Result<Vec<bool>> {
         if data.len() & 1 == 1 {
-            return Err(anyhow!("Invalid data (len is odd): {}", data.len()));
+            bail!("Invalid data (len is odd): {}", data.len());
         }
 
         data = data

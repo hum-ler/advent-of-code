@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::cmp::max;
-
     use anyhow::{Result, anyhow};
     use pathfinding::prelude::bfs;
 
@@ -90,7 +88,7 @@ mod solution {
         let mut nodes = vec![start_node];
         while let Some(node) = nodes.pop() {
             if node.0 == end_pos {
-                longest_path = max(longest_path, node.1.len());
+                longest_path = std::cmp::max(longest_path, node.1.len());
 
                 continue;
             }

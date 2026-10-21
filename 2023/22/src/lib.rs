@@ -70,6 +70,7 @@ mod solution {
         y: u32,
         z: u32,
     }
+
     impl FromStr for Pos {
         type Err = anyhow::Error;
 
@@ -97,7 +98,7 @@ mod solution {
         z_range: RangeInclusive<u32>,
     }
 
-    impl std::str::FromStr for Brick {
+    impl FromStr for Brick {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

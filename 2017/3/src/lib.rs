@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         // 37 36 35 34 33 32 31
@@ -34,7 +34,7 @@ mod solution {
         let index = input.parse::<u32>()?;
 
         let Some(pos) = pos(index) else {
-            return Err(anyhow!("Cannot find pos of index: {}", index));
+            bail!("Cannot find pos of index: {}", index);
         };
 
         Ok(manhanttan_distance(pos))

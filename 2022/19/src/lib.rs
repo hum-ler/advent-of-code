@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{array, cmp::max, collections::HashMap, iter};
+    use std::{cmp::max, collections::HashMap};
 
     use anyhow::{Context, Result, bail};
 
@@ -219,7 +219,7 @@ mod solution {
                 }
             })
             // Don't add any robots.
-            .chain(iter::once(Some(State {
+            .chain(std::iter::once(Some(State {
                 time_left: state.time_left.saturating_sub(1),
                 resources: produce_resources(state.robots, state.resources),
                 ..state
@@ -233,7 +233,7 @@ mod solution {
 
     /// Calculates the new [Resources] based on the number of [Robots].
     fn produce_resources(robots: Robots, resources: Resources) -> Resources {
-        array::from_fn(|index| robots[index] + resources[index])
+        std::array::from_fn(|index| robots[index] + resources[index])
     }
 
     /// Calculates the new [Resources] if the [Cost] requirement is met.

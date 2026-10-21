@@ -193,9 +193,9 @@ mod solution {
         grid.pipes.iter_mut().enumerate().for_each(|(row, pipes)| {
             pipes.iter_mut().enumerate().for_each(|(col, pipe)| {
                 if !circuit.contains(&(row, col)) {
-                    *pipe = Pipe::None
+                    *pipe = Pipe::None;
                 }
-            })
+            });
         });
 
         grid.pipes.iter_mut().for_each(|row| row.push(Pipe::None));
@@ -312,7 +312,7 @@ mod solution {
                     },
                     Pipe::None => {
                         if is_inside {
-                            inside_tiles += 1
+                            inside_tiles += 1;
                         }
                     }
                     Pipe::Start => unreachable!(),

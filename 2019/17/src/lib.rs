@@ -11,10 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        collections::{HashMap, HashSet},
-        str::FromStr,
-    };
+    use std::collections::{HashMap, HashSet};
 
     use anyhow::{Context, Result, anyhow, bail};
     use itertools::Itertools;
@@ -114,7 +111,7 @@ mod solution {
         direction: Direction,
     }
 
-    impl FromStr for CameraOutput {
+    impl std::str::FromStr for CameraOutput {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -201,28 +198,28 @@ mod solution {
             self.pos = match self.direction {
                 Direction::Up => {
                     if self.pos.0 == 0 {
-                        return Err(anyhow!("pos row underflow"));
+                        bail!("pos row underflow");
                     }
 
                     (self.pos.0 - 1, self.pos.1)
                 }
                 Direction::Right => {
                     if self.pos.1 == self.cols - 1 {
-                        return Err(anyhow!("pos col overflow"));
+                        bail!("pos col overflow");
                     }
 
                     (self.pos.0, self.pos.1 + 1)
                 }
                 Direction::Down => {
                     if self.pos.0 == self.rows - 1 {
-                        return Err(anyhow!("pos row overflow"));
+                        bail!("pos row overflow");
                     }
 
                     (self.pos.0 + 1, self.pos.1)
                 }
                 Direction::Left => {
                     if self.pos.1 == 0 {
-                        return Err(anyhow!("pos col underflow"));
+                        bail!("pos col underflow");
                     }
 
                     (self.pos.0, self.pos.1 - 1)
@@ -238,7 +235,7 @@ mod solution {
                 Direction::Right => Direction::Up,
                 Direction::Down => Direction::Right,
                 Direction::Left => Direction::Down,
-            }
+            };
         }
 
         fn turn_right(&mut self) {
@@ -247,7 +244,7 @@ mod solution {
                 Direction::Right => Direction::Down,
                 Direction::Down => Direction::Left,
                 Direction::Left => Direction::Up,
-            }
+            };
         }
     }
 

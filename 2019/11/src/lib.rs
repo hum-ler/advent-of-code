@@ -114,7 +114,7 @@ mod solution {
                 Self::Right => Self::Up,
                 Self::Down => Self::Right,
                 Self::Left => Self::Down,
-            }
+            };
         }
 
         fn turn_right(&mut self) {
@@ -123,7 +123,7 @@ mod solution {
                 Self::Right => Self::Down,
                 Self::Down => Self::Left,
                 Self::Left => Self::Up,
-            }
+            };
         }
 
         fn forward(&self, pos: Pos) -> Pos {

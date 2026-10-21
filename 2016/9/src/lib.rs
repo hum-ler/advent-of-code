@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         decompressed_len(input)
@@ -31,7 +31,7 @@ mod solution {
                     let (len, count) = parse_marker(iter)?;
 
                     let Some(_) = iter.nth(len - 1) else {
-                        return Err(anyhow!("Cannot advance iter by len without exhaustion"));
+                        bail!("Cannot advance iter by len without exhaustion");
                     };
 
                     decompressed_len += len * count;
@@ -51,7 +51,7 @@ mod solution {
         let marker = iter.take_while(|ch| *ch != ')').collect::<String>();
 
         let Some((len, count)) = marker.split_once('x') else {
-            return Err(anyhow!("Cannot split input into len and count: {}", marker));
+            bail!("Cannot split input into len and count: {}", marker);
         };
 
         let len = len.parse()?;

@@ -15,7 +15,6 @@ mod solution {
         cmp::{max, min},
         collections::HashSet,
         range::RangeInclusive,
-        str::FromStr,
     };
 
     use anyhow::{Result, bail};
@@ -64,7 +63,7 @@ mod solution {
     #[derive(Clone, Copy, Eq, Hash, PartialEq)]
     struct Cube(i8, i8, i8);
 
-    impl FromStr for Cube {
+    impl std::str::FromStr for Cube {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

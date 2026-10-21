@@ -11,9 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::num::ParseIntError;
-
-    use anyhow::{Context, Ok, Result, anyhow, bail};
+    use anyhow::{Context, Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let reports = parse_input_into_reports(input)?;
@@ -43,10 +41,10 @@ mod solution {
         input
             .lines()
             .map(|line| {
-                line.split_whitespace()
+                Ok(line
+                    .split_whitespace()
                     .map(str::parse)
-                    .collect::<Result<Vec<_>, ParseIntError>>()
-                    .map_err(|error| anyhow!(error))
+                    .collect::<Result<Vec<_>, _>>()?)
             })
             .collect()
     }

@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, ops::RangeInclusive};
+    use std::{cmp::Ordering, range::RangeInclusive};
 
     use anyhow::{Result, bail};
 
@@ -31,7 +31,10 @@ mod solution {
             .into_iter()
             .try_fold(Vec::new(), insert_range)?;
 
-        Ok(reduced_ranges.into_iter().map(RangeInclusive::count).sum())
+        Ok(reduced_ranges
+            .into_iter()
+            .map(|range| range.into_iter().count())
+            .sum())
     }
 
     fn parse_input_into_fresh_ranges_and_ingredients(
@@ -47,14 +50,14 @@ mod solution {
         let fresh_ranges = fresh_ranges
             .lines()
             .map(|line| {
-                let Some((start, end)) = line.split_once('-') else {
-                    bail!("Cannot split input into start and end: {}", line);
+                let Some((start, last)) = line.split_once('-') else {
+                    bail!("Cannot split input into start and last: {}", line);
                 };
 
                 let start = start.parse()?;
-                let end = end.parse()?;
+                let last = last.parse()?;
 
-                Ok(start..=end)
+                Ok((start..=last).into())
             })
             .collect::<Result<Vec<_>>>()?;
 
@@ -68,7 +71,7 @@ mod solution {
 
     /// Checks whether the 2 given ranges can be merged into a single range.
     fn is_mergeable(range: &RangeInclusive<u64>, other: &RangeInclusive<u64>) -> bool {
-        !(*range.start() > *other.end() + 1 || *other.start() > *range.end() + 1)
+        !(range.start > other.last + 1 || other.start > range.last + 1)
     }
 
     /// Merges the 2 given ranges into a single range.
@@ -79,30 +82,27 @@ mod solution {
         other: &RangeInclusive<u64>,
     ) -> Option<RangeInclusive<u64>> {
         is_mergeable(range, other).then(|| {
-            match (
-                range.start().cmp(other.start()),
-                range.end().cmp(other.end()),
-            ) {
+            match (range.start.cmp(&other.start), range.last.cmp(&other.last)) {
                 // <-- range -->       | <-- range -->
                 //       <-- other --> |              <-- other -->
-                (Ordering::Less, Ordering::Less) => *range.start()..=*other.end(),
+                (Ordering::Less, Ordering::Less) => (range.start..=other.last).into(),
 
                 //       <-- range --> |              <-- range -->
                 // <-- other -->       | <-- other -->
-                (Ordering::Greater, Ordering::Greater) => *other.start()..=*range.end(),
+                (Ordering::Greater, Ordering::Greater) => (other.start..=range.last).into(),
 
                 // <----- range -----> | <-- range -----> | <---- range --> | <-- range -->
                 //    <-- other -->    | <-- other -->    |   <-- other --> | <-- other -->
                 (Ordering::Less, Ordering::Equal)
                 | (Ordering::Equal, Ordering::Greater)
                 | (Ordering::Less, Ordering::Greater)
-                | (Ordering::Equal, Ordering::Equal) => range.clone(),
+                | (Ordering::Equal, Ordering::Equal) => *range,
 
                 //    <-- range -->    | <-- range -->    |   <-- range -->
                 // <----- other -----> | <-- other -----> | <---- other -->
                 (Ordering::Equal, Ordering::Less)
                 | (Ordering::Greater, Ordering::Less)
-                | (Ordering::Greater, Ordering::Equal) => other.clone(),
+                | (Ordering::Greater, Ordering::Equal) => *other,
             }
         })
     }
@@ -159,26 +159,44 @@ mod solution {
 
         #[test]
         fn test_2_a() {
-            assert!(is_mergeable(&(2..=3), &(4..=5)));
-            assert!(is_mergeable(&(4..=5), &(2..=3)));
-            assert!(is_mergeable(&(2..=4), &(3..=5)));
-            assert!(is_mergeable(&(3..=5), &(2..=4)));
-            assert!(is_mergeable(&(2..=5), &(3..=4)));
-            assert!(is_mergeable(&(3..=4), &(2..=5)));
-            assert!(!is_mergeable(&(1..=2), &(5..=6)));
-            assert!(!is_mergeable(&(5..=6), &(1..=2)));
+            assert!(is_mergeable(&(2..=3).into(), &(4..=5).into()));
+            assert!(is_mergeable(&(4..=5).into(), &(2..=3).into()));
+            assert!(is_mergeable(&(2..=4).into(), &(3..=5).into()));
+            assert!(is_mergeable(&(3..=5).into(), &(2..=4).into()));
+            assert!(is_mergeable(&(2..=5).into(), &(3..=4).into()));
+            assert!(is_mergeable(&(3..=4).into(), &(2..=5).into()));
+            assert!(!is_mergeable(&(1..=2).into(), &(5..=6).into()));
+            assert!(!is_mergeable(&(5..=6).into(), &(1..=2).into()));
         }
 
         #[test]
         fn test_2_b() {
-            assert_eq!(merge(&(2..=3), &(4..=5)).unwrap(), 2..=5);
-            assert_eq!(merge(&(4..=5), &(2..=3)).unwrap(), 2..=5);
-            assert_eq!(merge(&(2..=4), &(3..=5)).unwrap(), 2..=5);
-            assert_eq!(merge(&(3..=5), &(2..=4)).unwrap(), 2..=5);
-            assert_eq!(merge(&(2..=5), &(3..=4)).unwrap(), 2..=5);
-            assert_eq!(merge(&(3..=4), &(2..=5)).unwrap(), 2..=5);
-            assert!(merge(&(1..=2), &(5..=6)).is_none());
-            assert!(merge(&(5..=6), &(1..=2)).is_none());
+            assert_eq!(
+                merge(&(2..=3).into(), &(4..=5).into()).unwrap(),
+                (2..=5).into()
+            );
+            assert_eq!(
+                merge(&(4..=5).into(), &(2..=3).into()).unwrap(),
+                (2..=5).into()
+            );
+            assert_eq!(
+                merge(&(2..=4).into(), &(3..=5).into()).unwrap(),
+                (2..=5).into()
+            );
+            assert_eq!(
+                merge(&(3..=5).into(), &(2..=4).into()).unwrap(),
+                (2..=5).into()
+            );
+            assert_eq!(
+                merge(&(2..=5).into(), &(3..=4).into()).unwrap(),
+                (2..=5).into()
+            );
+            assert_eq!(
+                merge(&(3..=4).into(), &(2..=5).into()).unwrap(),
+                (2..=5).into()
+            );
+            assert!(merge(&(1..=2).into(), &(5..=6).into()).is_none());
+            assert!(merge(&(5..=6).into(), &(1..=2).into()).is_none());
         }
     }
 }

@@ -120,7 +120,7 @@ mod solution {
     /// if let Some(wires) = map_wires(signal_patterns) {
     ///     // The signal pattern that represents the digit '2'.
     ///     println!("'2' is represented by bit field: {}", wires[2]);
-    ///     assert_eq(wires[2].count_ones(), 5);
+    ///     assert_eq!(wires[2].count_ones(), 5);
     /// }
     /// ```
     fn map_wires(signal_patterns: [SignalPattern; 10]) -> Option<[SignalPattern; 10]> {

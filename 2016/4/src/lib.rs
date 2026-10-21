@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, collections::HashMap};
+    use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let rooms = input
@@ -67,17 +67,14 @@ mod solution {
             let Some((name_sector, checksum)) =
                 value.strip_suffix(']').and_then(|s| s.split_once('['))
             else {
-                return Err(anyhow!(
+                bail!(
                     "Cannot split input into name, sector and checksum: {}",
                     value
-                ));
+                );
             };
 
             let Some((name, sector)) = name_sector.rsplit_once('-') else {
-                return Err(anyhow!(
-                    "Cannot split input into name and sector: {}",
-                    name_sector
-                ));
+                bail!("Cannot split input into name and sector: {}", name_sector);
             };
 
             let sector = sector.parse()?;
@@ -103,7 +100,7 @@ mod solution {
 
             let mut freq = freq.into_iter().collect::<Vec<_>>();
             freq.sort_unstable_by(|a, b| match b.1.cmp(&a.1) {
-                Ordering::Equal => a.0.cmp(&b.0),
+                std::cmp::Ordering::Equal => a.0.cmp(&b.0),
                 ord => ord,
             });
 

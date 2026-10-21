@@ -84,7 +84,7 @@ mod solution {
             match self {
                 Self::Acc(arg) => {
                     *acc += arg;
-                    *ip += 1
+                    *ip += 1;
                 }
                 Self::Jmp(arg) => *ip += arg,
                 Self::Nop(_) => *ip += 1,

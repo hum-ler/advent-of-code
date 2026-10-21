@@ -1,7 +1,6 @@
 use std::{
     collections::HashMap,
     mem,
-    str::FromStr,
     sync::mpsc::{self, Receiver, Sender},
 };
 
@@ -32,10 +31,10 @@ impl Clone for Intcode {
     }
 }
 
-impl FromStr for Intcode {
+impl std::str::FromStr for Intcode {
     type Err = anyhow::Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
+    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
         let program = s
             .split_terminator(',')
             .enumerate()

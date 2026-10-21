@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::cmp::min;
-
     use anyhow::Result;
     use itertools::Itertools;
 
@@ -87,7 +85,7 @@ mod solution {
         let len = combination.len();
 
         if sum == vol {
-            *shortest_combination_len_so_far = min(*shortest_combination_len_so_far, len);
+            *shortest_combination_len_so_far = std::cmp::min(*shortest_combination_len_so_far, len);
             found_combinations.push(combination.clone());
         }
 

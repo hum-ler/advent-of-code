@@ -5,16 +5,13 @@
 
 use std::collections::HashMap;
 
-use anyhow::{Result, anyhow};
+use anyhow::{Result, anyhow, bail};
 use itertools::Itertools;
 
 /// Generates bit IDs for elements.
 pub(crate) fn elements<'a>(elements: &[&'a str]) -> Result<HashMap<&'a str, u16>> {
     if elements.len() > 8 {
-        return Err(anyhow!(
-            "Too many elements for bit field: {}",
-            elements.len()
-        ));
+        bail!("Too many elements for bit field: {}", elements.len());
     }
 
     elements
@@ -35,7 +32,7 @@ pub(crate) fn components(components: &[&str], elements: &HashMap<&str, u16>) -> 
                     .and_then(|s| s.strip_suffix(" generator"))
                     .and_then(|s| elements.get(s))
                 else {
-                    return Err(anyhow!("Cannot extract element from input: {}", component));
+                    bail!("Cannot extract element from input: {}", component);
                 };
 
                 Ok(element_to_generator(*element))
@@ -45,7 +42,7 @@ pub(crate) fn components(components: &[&str], elements: &HashMap<&str, u16>) -> 
                     .and_then(|s| s.strip_suffix("-compatible microchip"))
                     .and_then(|s| elements.get(s))
                 else {
-                    return Err(anyhow!("Cannot extract element from input: {}", component));
+                    bail!("Cannot extract element from input: {}", component);
                 };
 
                 Ok(element_to_microchip(*element))

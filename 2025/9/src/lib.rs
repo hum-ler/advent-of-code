@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, collections::HashSet, ops::RangeInclusive};
+    use std::{cmp::Ordering, collections::HashSet, range::RangeInclusive};
 
     use anyhow::{Context, Result, bail};
     use itertools::{Either, Itertools};
@@ -80,16 +80,16 @@ mod solution {
             red_tiles.windows(2).partition_map(|window| {
                 match (window[0].0.cmp(&window[1].0), window[0].1.cmp(&window[1].1)) {
                     (Ordering::Less, Ordering::Equal) => {
-                        Either::Right((window[0].0..=window[1].0, window[0].1))
+                        Either::Right(((window[0].0..=window[1].0).into(), window[0].1))
                     }
                     (Ordering::Greater, Ordering::Equal) => {
-                        Either::Right((window[1].0..=window[0].0, window[0].1))
+                        Either::Right(((window[1].0..=window[0].0).into(), window[0].1))
                     }
                     (Ordering::Equal, Ordering::Less) => {
-                        Either::Left((window[0].0, window[0].1..=window[1].1))
+                        Either::Left((window[0].0, (window[0].1..=window[1].1).into()))
                     }
                     (Ordering::Equal, Ordering::Greater) => {
-                        Either::Left((window[0].0, window[1].1..=window[0].1))
+                        Either::Left((window[0].0, (window[1].1..=window[0].1).into()))
                     }
                     _ => unreachable!("Invalid consecutive red tiles"),
                 }
@@ -111,10 +111,11 @@ mod solution {
                         // | |
                         // +-O
 
-                        let left_vertical_edge = (tile.0 + 1, tile.1 + 1..=other.1 - 1);
-                        let right_vertical_edge = (other.0 - 1, tile.1 + 1..=other.1 - 1);
-                        let top_horizontal_edge = (tile.0 + 1..=other.0 - 1, tile.1 + 1);
-                        let bottom_horizontal_edge = (tile.0 + 1..=other.0 - 1, other.1 - 1);
+                        let left_vertical_edge = (tile.0 + 1, (tile.1 + 1..=other.1 - 1).into());
+                        let right_vertical_edge = (other.0 - 1, (tile.1 + 1..=other.1 - 1).into());
+                        let top_horizontal_edge = ((tile.0 + 1..=other.0 - 1).into(), tile.1 + 1);
+                        let bottom_horizontal_edge =
+                            ((tile.0 + 1..=other.0 - 1).into(), other.1 - 1);
                         let top_left_corner = (tile.0 + 1, tile.1 + 1);
 
                         is_in_bounds(&top_left_corner, &vertical_lines)
@@ -128,10 +129,11 @@ mod solution {
                         // | |
                         // T-+
 
-                        let left_vertical_edge = (tile.0 + 1, other.1 + 1..=tile.1 - 1);
-                        let right_vertical_edge = (other.0 - 1, other.1 + 1..=tile.1 - 1);
-                        let top_horizontal_edge = (tile.0 + 1..=other.0 - 1, other.1 + 1);
-                        let bottom_horizontal_edge = (tile.0 + 1..=other.0 - 1, tile.1 - 1);
+                        let left_vertical_edge = (tile.0 + 1, (other.1 + 1..=tile.1 - 1).into());
+                        let right_vertical_edge = (other.0 - 1, (other.1 + 1..=tile.1 - 1).into());
+                        let top_horizontal_edge = ((tile.0 + 1..=other.0 - 1).into(), other.1 + 1);
+                        let bottom_horizontal_edge =
+                            ((tile.0 + 1..=other.0 - 1).into(), tile.1 - 1);
                         let top_left_corner = (tile.0 + 1, other.1 + 1);
 
                         is_in_bounds(&top_left_corner, &vertical_lines)
@@ -145,10 +147,11 @@ mod solution {
                         // | |
                         // O-+
 
-                        let left_vertical_edge = (other.0 + 1, tile.1 + 1..=other.1 - 1);
-                        let right_vertical_edge = (tile.0 - 1, tile.1 + 1..=other.1 - 1);
-                        let top_horizontal_edge = (other.0 + 1..=tile.0 - 1, tile.1 + 1);
-                        let bottom_horizontal_edge = (other.0 + 1..=tile.0 - 1, other.1 - 1);
+                        let left_vertical_edge = (other.0 + 1, (tile.1 + 1..=other.1 - 1).into());
+                        let right_vertical_edge = (tile.0 - 1, (tile.1 + 1..=other.1 - 1).into());
+                        let top_horizontal_edge = ((other.0 + 1..=tile.0 - 1).into(), tile.1 + 1);
+                        let bottom_horizontal_edge =
+                            ((other.0 + 1..=tile.0 - 1).into(), other.1 - 1);
                         let top_left_corner = (other.0 + 1, tile.1 + 1);
 
                         is_in_bounds(&top_left_corner, &vertical_lines)
@@ -162,10 +165,11 @@ mod solution {
                         // | |
                         // +-T
 
-                        let left_vertical_edge = (other.0 + 1, other.1 + 1..=tile.1 - 1);
-                        let right_vertical_edge = (tile.0 - 1, other.1 + 1..=tile.1 - 1);
-                        let top_horizontal_edge = (other.0 + 1..=tile.0 - 1, other.1 + 1);
-                        let bottom_horizontal_edge = (other.0 + 1..=tile.0 - 1, tile.1 - 1);
+                        let left_vertical_edge = (other.0 + 1, (other.1 + 1..=tile.1 - 1).into());
+                        let right_vertical_edge = (tile.0 - 1, (other.1 + 1..=tile.1 - 1).into());
+                        let top_horizontal_edge = ((other.0 + 1..=tile.0 - 1).into(), other.1 + 1);
+                        let bottom_horizontal_edge =
+                            ((other.0 + 1..=tile.0 - 1).into(), tile.1 - 1);
                         let top_left_corner = (other.0 + 1, other.1 + 1);
 
                         is_in_bounds(&top_left_corner, &vertical_lines)
@@ -245,7 +249,9 @@ mod solution {
     fn is_in_bounds(pos: &Pos, vertical_lines: &HashSet<VerticalLine>) -> bool {
         vertical_lines
             .iter()
-            .filter(|vertical_line| are_crossing_lines(vertical_line, &(0..=pos.0 - 1, pos.1)))
+            .filter(|vertical_line| {
+                are_crossing_lines(vertical_line, &((0..=pos.0 - 1).into(), pos.1))
+            })
             .count()
             & 1
             == 1

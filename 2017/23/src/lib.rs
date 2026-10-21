@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         Program::try_from(input)?.count_mul()
@@ -72,7 +72,7 @@ mod solution {
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             let tokens = value.split_whitespace().collect::<Vec<_>>();
             if tokens.len() != 3 {
-                return Err(anyhow!("Invalid input: {}", value));
+                bail!("Invalid input: {}", value);
             }
 
             let argument_1 = tokens[1].into();
@@ -111,7 +111,7 @@ mod solution {
                     }
                 }
                 Self::Set(..) | Self::Sub(..) | Self::Mul(..) => {
-                    return Err(anyhow!("Invalid instruction: {:?}", self));
+                    bail!("Invalid instruction: {:?}", self);
                 }
             }
 

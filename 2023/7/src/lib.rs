@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::cmp::Ordering;
+    use std::{cmp::Ordering, collections::HashMap};
 
     use anyhow::{Context, Result, anyhow, bail};
     use itertools::Itertools;
@@ -131,7 +131,7 @@ mod solution {
     impl HandType {
         /// Classifies a [Hand] into its [HandType].
         fn classify(hand: &Hand) -> Self {
-            let mut counts: std::collections::HashMap<Card, usize> = Default::default();
+            let mut counts: HashMap<Card, usize> = Default::default();
 
             hand.iter()
                 .for_each(|card| *counts.entry(*card).or_default() += 1);
@@ -212,7 +212,7 @@ mod solution {
     fn replace_jacks_with_jokers(mut hand: Hand) -> Hand {
         (0..5).for_each(|index| {
             if hand[index] == Card::Jack {
-                hand[index] = Card::Joker
+                hand[index] = Card::Joker;
             }
         });
 

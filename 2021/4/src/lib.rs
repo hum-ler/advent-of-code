@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
     use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
@@ -31,7 +29,7 @@ mod solution {
         nums: [u8; 25],
     }
 
-    impl FromStr for BingoBoard {
+    impl std::str::FromStr for BingoBoard {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

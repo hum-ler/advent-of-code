@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp, collections::HashSet};
+    use std::collections::HashSet;
 
     use anyhow::{Result, anyhow};
 
@@ -67,7 +67,7 @@ mod solution {
                 *tile = match (*tile, count_bug_neighbours((row, col), &snapshot)) {
                     (Tile::Bug, 1) | (Tile::EmptySpace, 1..=2) => Tile::Bug,
                     _ => Tile::EmptySpace,
-                }
+                };
             });
         });
 
@@ -131,7 +131,7 @@ mod solution {
         let snapshot = grid.clone();
 
         let (min_level, max_level) = grid.iter().fold((i32::MAX, i32::MIN), |acc, pos| {
-            (cmp::min(acc.0, pos.0), cmp::max(acc.1, pos.0))
+            (std::cmp::min(acc.0, pos.0), std::cmp::max(acc.1, pos.0))
         });
 
         for level in min_level - 1..=max_level + 1 {

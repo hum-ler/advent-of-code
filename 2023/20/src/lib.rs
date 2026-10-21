@@ -93,7 +93,7 @@ mod solution {
                 bail!("Cannot split input into name and outputs: {}", line);
             };
 
-            for output in outputs.split(", ") {
+            for output in outputs.split_terminator(", ") {
                 if name.starts_with('%') {
                     let Some(name) = name.strip_prefix('%') else {
                         bail!("Cannot strip % from name: {}", name);

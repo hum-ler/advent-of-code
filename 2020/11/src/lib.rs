@@ -91,7 +91,7 @@ mod solution {
                         (Seat::Occupied, surrounding_occupied_seats)
                             if surrounding_occupied_seats >= tolerance =>
                         {
-                            seats[row][col] = Seat::Empty
+                            seats[row][col] = Seat::Empty;
                         }
                         _ => {}
                     }

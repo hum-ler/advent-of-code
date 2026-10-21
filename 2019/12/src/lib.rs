@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, str::FromStr};
+    use std::cmp::Ordering;
 
     use anyhow::{Context, Result};
     use itertools::Itertools;
@@ -73,7 +73,7 @@ mod solution {
         velocity: Vector3,
     }
 
-    impl FromStr for Moon {
+    impl std::str::FromStr for Moon {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

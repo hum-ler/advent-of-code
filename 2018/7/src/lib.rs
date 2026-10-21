@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::{BTreeSet, HashMap};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let relationships = build_dependency_tree(input)?;
@@ -60,36 +60,27 @@ mod solution {
                 .and_then(|s| s.strip_suffix(" can begin."))
                 .and_then(|s| s.split_once(" must be finished before step "))
             else {
-                return Err(anyhow!(
-                    "Cannot split input into dependency and dependent: {}",
-                    line
-                ));
+                bail!("Cannot split input into dependency and dependent: {}", line);
             };
 
             if dependency.len() != 1 {
-                return Err(anyhow!("Invalid dependency: {}", dependency));
+                bail!("Invalid dependency: {}", dependency);
             }
             let Some(dependency) = dependency.chars().next() else {
-                return Err(anyhow!(
-                    "Cannot extract dependency from input: {}",
-                    dependency
-                ));
+                bail!("Cannot extract dependency from input: {}", dependency);
             };
             if !dependency.is_ascii_uppercase() {
-                return Err(anyhow!("Invalid dependency: {}", dependency));
+                bail!("Invalid dependency: {}", dependency);
             }
 
             if dependent.len() != 1 {
-                return Err(anyhow!("Invalid dependent: {}", dependent));
+                bail!("Invalid dependent: {}", dependent);
             }
             let Some(dependent) = dependent.chars().next() else {
-                return Err(anyhow!(
-                    "Cannot extract dependent from input: {}",
-                    dependent
-                ));
+                bail!("Cannot extract dependent from input: {}", dependent);
             };
             if !dependent.is_ascii_uppercase() {
-                return Err(anyhow!("Invalid dependent: {}", dependent));
+                bail!("Invalid dependent: {}", dependent);
             }
 
             relationships

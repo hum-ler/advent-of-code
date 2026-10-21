@@ -1,10 +1,8 @@
-use std::env;
-use std::fs;
-use std::path::{Path, PathBuf};
+use std::{env, fs};
 
 use anyhow::{Context, Result, bail};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 struct SolutionInfo {
     year: u16,
     day: u8,
@@ -20,8 +18,8 @@ fn main() -> Result<()> {
         3 => {
             let year: u16 = args[1].parse().context("Invalid year format")?;
             let day: u8 = args[2].parse().context("Invalid day format")?;
-            if !(2015..=2030).contains(&year) {
-                bail!("Year must be between 2015 and 2030");
+            if !(2015..=2025).contains(&year) {
+                bail!("Year must be between 2015 and 2025");
             }
             if !(1..=25).contains(&day) {
                 bail!("Day must be between 1 and 25");
@@ -35,7 +33,7 @@ fn main() -> Result<()> {
     Ok(())
 }
 
-fn find_workspace_root() -> Result<PathBuf> {
+fn find_workspace_root() -> Result<std::path::PathBuf> {
     let mut dir = env::current_dir()?;
     loop {
         if dir.join("Cargo.toml").exists() {
@@ -51,7 +49,7 @@ fn find_workspace_root() -> Result<PathBuf> {
     bail!("Could not find workspace root containing Cargo.toml with [workspace]")
 }
 
-fn register_workspace_member(root: &Path, year: u16) -> Result<()> {
+fn register_workspace_member(root: &std::path::Path, year: u16) -> Result<()> {
     let cargo_toml_path = root.join("Cargo.toml");
     let content = fs::read_to_string(&cargo_toml_path)?;
     let member_str = format!("    \"{}/*\",", year);
@@ -69,7 +67,7 @@ fn register_workspace_member(root: &Path, year: u16) -> Result<()> {
             in_members = true;
             continue;
         }
-        if in_members && line.trim().starts_with("]") {
+        if in_members && line.trim().starts_with(']') {
             insert_index = Some(i);
             break;
         }

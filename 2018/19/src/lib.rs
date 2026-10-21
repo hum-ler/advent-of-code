@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         let mut device = Device::try_from(input)?;
@@ -41,8 +41,8 @@ mod solution {
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             let tokens = value.split_whitespace().collect::<Vec<_>>();
             if tokens.len() != 4 {
-                return Err(anyhow!("Invalid instruction: {}", value));
-            };
+                bail!("Invalid instruction: {}", value);
+            }
 
             let arguments = tokens
                 .iter()
@@ -70,14 +70,11 @@ mod solution {
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             let lines = value.lines().collect::<Vec<_>>();
             if lines.is_empty() {
-                return Err(anyhow!("Invalid input (empty)"));
+                bail!("Invalid input (empty)");
             }
 
             let Some(ip_register) = lines[0].strip_prefix("#ip ") else {
-                return Err(anyhow!(
-                    "Cannot extract IP register from input: {}",
-                    lines[0]
-                ));
+                bail!("Cannot extract IP register from input: {}", lines[0]);
             };
             let ip_register = ip_register.parse()?;
 
@@ -177,7 +174,7 @@ mod solution {
                         == registers[instruction.arguments[1]])
                         as usize;
                 }
-                _ => return Err(anyhow!("Invalid op: {}", instruction.op)),
+                _ => bail!("Invalid op: {}", instruction.op),
             }
 
             Ok(())

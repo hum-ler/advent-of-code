@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::HashSet, str::FromStr};
+    use std::collections::HashSet;
 
     use anyhow::{Context, Result, anyhow, bail};
 
@@ -50,10 +50,10 @@ mod solution {
         Left,
     }
 
-    impl FromStr for Direction {
+    impl std::str::FromStr for Direction {
         type Err = anyhow::Error;
 
-        fn from_str(s: &str) -> std::prelude::v1::Result<Self, Self::Err> {
+        fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             match s {
                 "U" => Ok(Self::Up),
                 "R" => Ok(Self::Right),

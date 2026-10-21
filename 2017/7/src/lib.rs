@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let programs = parse_input_into_programs(input)?;
@@ -43,7 +43,7 @@ mod solution {
             .into_iter()
             .min_by_key(|&program| cumulative_weight(program, &programs, &mut cache))
         else {
-            return Err(anyhow!("Cannot find lightest unbalanced program"));
+            bail!("Cannot find lightest unbalanced program");
         };
 
         calculate_correction(unbalanced_program, &programs, &mut cache)
@@ -66,10 +66,10 @@ mod solution {
             let mut supports = "";
             if value.contains(" -> ") {
                 let Some((split_name_weight, split_supports)) = value.split_once(" -> ") else {
-                    return Err(anyhow!(
+                    bail!(
                         "Cannot split input into name, weight and supports: {}",
                         value
-                    ));
+                    );
                 };
 
                 name_weight = split_name_weight;
@@ -80,10 +80,7 @@ mod solution {
                 .strip_suffix(')')
                 .and_then(|s| s.split_once(" ("))
             else {
-                return Err(anyhow!(
-                    "Cannot split input into name and weight: {}",
-                    value
-                ));
+                bail!("Cannot split input into name and weight: {}", value);
             };
 
             let weight = weight.parse()?;

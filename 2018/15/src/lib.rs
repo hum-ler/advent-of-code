@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, collections::HashSet};
+    use std::collections::HashSet;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
     use pathfinding::prelude::{astar_bag_collect, bfs};
 
@@ -145,7 +145,7 @@ mod solution {
                         ..
                     }) = tile
                     {
-                        *attack_power = elf_attack_power
+                        *attack_power = elf_attack_power;
                     }
                 });
             });
@@ -200,7 +200,7 @@ mod solution {
 
                 // Update the actual attacker and the local copy.
                 let Some(update_attacker) = find_unit_by_id_mut(id, grid) else {
-                    return Err(anyhow!("Cannot get attacker for updating"));
+                    bail!("Cannot get attacker for updating");
                 };
                 update_attacker.pos = pos;
                 attacker.pos = pos;
@@ -222,7 +222,7 @@ mod solution {
                     }
                 } else {
                     let Some(update_defender) = find_unit_by_id_mut(*id, grid) else {
-                        return Err(anyhow!("Cannot get defender for updating"));
+                        bail!("Cannot get defender for updating");
                     };
 
                     update_defender.hit_points -= attacker.attack_power;
@@ -387,7 +387,7 @@ mod solution {
             .collect::<Vec<_>>();
         in_range_defenders.sort_by(|a, b| {
             match a.hit_points.cmp(&b.hit_points) {
-                Ordering::Equal => {}
+                std::cmp::Ordering::Equal => {}
                 cmp => return cmp,
             }
 

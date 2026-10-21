@@ -6,4 +6,5 @@ edition = "2024"
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true
+
 aoc-common-router.path = "../router"

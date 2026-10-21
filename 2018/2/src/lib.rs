@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
@@ -48,7 +48,7 @@ mod solution {
 
         for ch in id.chars() {
             if !ch.is_ascii_lowercase() {
-                return Err(anyhow!("Invalid ID: {}", id));
+                bail!("Invalid ID: {}", id);
             }
 
             frequencies[(ch as u8 - b'a') as usize] += 1;

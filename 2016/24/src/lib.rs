@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::min, collections::HashMap};
+    use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
     use pathfinding::prelude::bfs;
 
@@ -93,11 +93,11 @@ mod solution {
             .array_combinations()
             .map(|[(checkpoint_1, pos_1), (checkpoint_2, pos_2)]| {
                 let Some(distance) = shortest_distance(*pos_1, *pos_2, &grid) else {
-                    return Err(anyhow!(
+                    bail!(
                         "Cannot find shortest distance from {:?} to {:?}",
                         pos_1,
                         pos_2
-                    ));
+                    );
                 };
 
                 // Add in both directions.
@@ -204,7 +204,7 @@ mod solution {
                 let entry = next_shortest_paths
                     .entry((visited_checkpoints, *checkpoint))
                     .or_insert(usize::MAX);
-                *entry = min(
+                *entry = std::cmp::min(
                     *entry,
                     path_distance + distances[&(end_checkpoint, *checkpoint)],
                 );

@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::cmp::{max, min};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -64,7 +64,7 @@ mod solution {
             .lines()
             .map(|line| {
                 let Some((x, y)) = line.split_once(", ") else {
-                    return Err(anyhow!("Cannot split input into x and y: {}", line));
+                    bail!("Cannot split input into x and y: {}", line);
                 };
 
                 Ok((x.parse()?, y.parse()?))

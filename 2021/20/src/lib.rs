@@ -11,6 +11,8 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
+    use std::range::RangeInclusive;
+
     use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u16> {
@@ -93,7 +95,7 @@ mod solution {
     #[derive(Clone)]
     struct Image {
         pixels: Vec<Vec<u16>>,
-        area_of_interest: std::range::RangeInclusive<usize>,
+        area_of_interest: RangeInclusive<usize>,
     }
 
     impl std::str::FromStr for Image {
@@ -111,7 +113,7 @@ mod solution {
 
             if lines.first().map_or(0, |line| line.chars().count()) != lines.len() {
                 bail!("Image is not a square");
-            };
+            }
 
             let mut pixels = vec![vec![0; Self::MAX_IMAGE_SIZE]; Self::MAX_IMAGE_SIZE];
 

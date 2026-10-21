@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
     use pathfinding::prelude::{strongly_connected_component, strongly_connected_components};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -34,7 +34,7 @@ mod solution {
             .lines()
             .map(|line| {
                 let Some((from, to)) = line.split_once(" <-> ") else {
-                    return Err(anyhow!("Cannot split input into from and to: {}", line));
+                    bail!("Cannot split input into from and to: {}", line);
                 };
 
                 let from = from.parse()?;

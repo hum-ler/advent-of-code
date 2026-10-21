@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         brackets_score(input)
@@ -42,7 +42,7 @@ mod solution {
                         match ch {
                             '!' => {
                                 if iter.next().is_none() {
-                                    return Err(anyhow!("Unexpected end of stream in garbage"));
+                                    bail!("Unexpected end of stream in garbage");
                                 }
                             }
                             '>' => break,
@@ -51,7 +51,7 @@ mod solution {
                     }
                 }
 
-                _ => return Err(anyhow!("Unhandled char: {}", ch)),
+                _ => bail!("Unhandled char: {}", ch),
             }
         }
 
@@ -68,7 +68,7 @@ mod solution {
                     match ch {
                         '!' => {
                             if iter.next().is_none() {
-                                return Err(anyhow!("Unexpected end of stream in garbage"));
+                                bail!("Unexpected end of stream in garbage");
                             }
                         }
                         '>' => break,

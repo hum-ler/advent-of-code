@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
     use anyhow::{Context, Result, bail};
     use itertools::Itertools;
 
@@ -238,7 +236,7 @@ mod solution {
         }
     }
 
-    impl FromStr for Combatant {
+    impl std::str::FromStr for Combatant {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

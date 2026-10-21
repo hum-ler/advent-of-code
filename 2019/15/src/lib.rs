@@ -11,11 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        collections::{HashMap, VecDeque},
-        sync::mpsc::RecvError,
-        thread,
-    };
+    use std::collections::{HashMap, VecDeque};
 
     use anyhow::{Context, Result, anyhow, bail};
     use pathfinding::prelude::bfs;
@@ -82,7 +78,7 @@ mod solution {
                 Self::South => Self::West,
                 Self::West => Self::North,
                 Self::East => Self::South,
-            }
+            };
         }
     }
 
@@ -120,7 +116,7 @@ mod solution {
     fn explore_map(program: &str) -> Result<HashMap<Pos, Tile>> {
         // Start up the program.
         let (mut intcode, input_stream, output_stream) = Intcode::new(program)?;
-        let join_handle = thread::spawn(move || intcode.run());
+        let join_handle = std::thread::spawn(move || intcode.run());
 
         // Helper function that converts a direction into tile.
         let probe = |direction: Direction| -> Result<Tile> {
@@ -218,7 +214,7 @@ mod solution {
         match join_handle.join().map_err(|error| anyhow!("{:?}", error))? {
             Ok(_) => {}
             Err(error) => {
-                let Some(RecvError { .. }) = error.downcast_ref() else {
+                let Some(std::sync::mpsc::RecvError { .. }) = error.downcast_ref() else {
                     return Err(error);
                 };
             }

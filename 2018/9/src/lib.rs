@@ -13,17 +13,14 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::VecDeque;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let Some((players, last_marble)) = input
             .strip_suffix(" points")
             .and_then(|s| s.split_once(" players; last marble is worth "))
         else {
-            return Err(anyhow!(
-                "Cannot split input into players and last marble: {}",
-                input
-            ));
+            bail!("Cannot split input into players and last marble: {}", input);
         };
 
         let players = players.parse()?;
@@ -37,10 +34,7 @@ mod solution {
             .strip_suffix(" points")
             .and_then(|s| s.split_once(" players; last marble is worth "))
         else {
-            return Err(anyhow!(
-                "Cannot split input into players and last marble: {}",
-                input
-            ));
+            bail!("Cannot split input into players and last marble: {}", input);
         };
 
         let players = players.parse()?;
@@ -60,7 +54,7 @@ mod solution {
                     circle.rotate_right(7);
 
                     let Some(popped_marble) = circle.pop_front() else {
-                        return Err(anyhow!("Cannot pop marble 7 places ahead"));
+                        bail!("Cannot pop marble 7 places ahead");
                     };
 
                     scores[player] += marble + popped_marble;

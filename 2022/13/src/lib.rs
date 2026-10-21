@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, str::FromStr};
+    use std::cmp::Ordering;
 
     use anyhow::{Result, bail};
 
@@ -54,7 +54,7 @@ mod solution {
         Integer(u8),
     }
 
-    impl FromStr for Packet {
+    impl std::str::FromStr for Packet {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

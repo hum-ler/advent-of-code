@@ -11,12 +11,10 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
     use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
-        let grid = Grid::from_str(input)?;
+        let grid = input.parse::<Grid>()?;
 
         Ok((1..grid.base_rows)
             .filter(|row| matches!(grid.element_at(&(*row, row * 3)), Some(Elements::Tree)))
@@ -27,7 +25,7 @@ mod solution {
         // [(row_offset, col_offset)]
         let offsets = [(1, 1), (1, 3), (1, 5), (1, 7), (2, 1)];
 
-        let grid = Grid::from_str(input)?;
+        let grid = input.parse::<Grid>()?;
 
         Ok(offsets
             .into_iter()
@@ -56,7 +54,7 @@ mod solution {
         base_cols: usize,
     }
 
-    impl FromStr for Grid {
+    impl std::str::FromStr for Grid {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

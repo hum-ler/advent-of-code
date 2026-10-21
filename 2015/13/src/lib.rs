@@ -100,7 +100,7 @@ mod solution {
                     .get(from)
                     .with_context(|| format!("Cannot get person: {}", from))?;
 
-                let cost = match cost.split_once(" ") {
+                let cost = match cost.split_once(' ') {
                     Some(("gain", value)) => value.parse()?,
                     Some(("lose", value)) => -value.parse::<i32>()?,
                     _ => bail!("Invalid cost: {}", cost),

@@ -13,11 +13,10 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::{
         cmp::{max, min},
-        ops::Range,
-        str::FromStr,
+        range::Range,
     };
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -27,7 +26,7 @@ mod solution {
             .collect::<Result<Vec<_>>>()?;
 
         let Some(strongest) = nanobots.iter().max_by_key(|&nanobot| nanobot.range) else {
-            return Err(anyhow!("Cannot find nanobot with largest range"));
+            bail!("Cannot find nanobot with largest range");
         };
 
         Ok(nanobots
@@ -60,7 +59,7 @@ mod solution {
                 .into_iter()
                 .map(|(cube, _)| {
                     let Some(split_cubes) = cube.split() else {
-                        return Err(anyhow!("Cannot split cube"));
+                        bail!("Cannot split cube");
                     };
 
                     split_cubes
@@ -101,13 +100,13 @@ mod solution {
         range: u32,
     }
 
-    impl FromStr for Nanobot {
+    impl std::str::FromStr for Nanobot {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let Some((pos, range)) = s.strip_prefix("pos=<").and_then(|s| s.split_once(">, r="))
             else {
-                return Err(anyhow!("Cannot split input into pos and range: {}", s));
+                bail!("Cannot split input into pos and range: {}", s);
             };
 
             let &[x, y, z] = pos
@@ -116,7 +115,7 @@ mod solution {
                 .collect::<Result<Vec<_>, _>>()?
                 .as_slice()
             else {
-                return Err(anyhow!("Cannot split input into x, y and z: {}", pos));
+                bail!("Cannot split input into x, y and z: {}", pos);
             };
 
             let range = range.parse()?;
@@ -187,9 +186,9 @@ mod solution {
 
         fn span(&self) -> (Range<i32>, Range<i32>, Range<i32>) {
             (
-                self.anchor.0..self.anchor.0 + self.size as i32,
-                self.anchor.1..self.anchor.1 + self.size as i32,
-                self.anchor.2..self.anchor.2 + self.size as i32,
+                (self.anchor.0..self.anchor.0 + self.size as i32).into(),
+                (self.anchor.1..self.anchor.1 + self.size as i32).into(),
+                (self.anchor.2..self.anchor.2 + self.size as i32).into(),
             )
         }
     }

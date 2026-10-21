@@ -11,13 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::{Ordering, Reverse},
-        collections::HashMap,
-        str::FromStr,
-    };
+    use std::{cmp::Ordering, collections::HashMap};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let mut groups = parse_input_into_groups(input)?;
@@ -76,7 +72,7 @@ mod solution {
         Slashing,
     }
 
-    impl FromStr for DamageType {
+    impl std::str::FromStr for DamageType {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -106,42 +102,33 @@ mod solution {
     impl Group {
         fn try_new(input: &str, id: GroupId) -> Result<Self> {
             let Some((units, remainder)) = input.split_once(" units each with ") else {
-                return Err(anyhow!("Cannot extract units from input: {}", input));
+                bail!("Cannot extract units from input: {}", input);
             };
             let units = units.parse()?;
 
             let Some((hit_points, remainder)) = remainder.split_once(" hit points") else {
-                return Err(anyhow!(
-                    "Cannot extract hit points from input: {}",
-                    remainder
-                ));
+                bail!("Cannot extract hit points from input: {}", remainder);
             };
             let hit_points = hit_points.parse()?;
 
             let Some((remainder, initiative)) = remainder.rsplit_once(" damage at initiative ")
             else {
-                return Err(anyhow!(
-                    "Cannot extract initiative from input: {}",
-                    remainder
-                ));
+                bail!("Cannot extract initiative from input: {}", remainder);
             };
             let initiative = initiative.parse()?;
 
             let Some((remainder, damage_type)) = remainder.rsplit_once(' ') else {
-                return Err(anyhow!(
-                    "Cannot extract damage type from input: {}",
-                    remainder
-                ));
+                bail!("Cannot extract damage type from input: {}", remainder);
             };
             let damage_type = damage_type.parse()?;
 
             let Some((weaknesses_immunities, damage)) =
                 remainder.split_once("with an attack that does ")
             else {
-                return Err(anyhow!(
+                bail!(
                     "Cannot split input into weaknesses and immunities, and damage: {}",
                     remainder
-                ));
+                );
             };
             let damage = damage.parse()?;
 
@@ -155,7 +142,7 @@ mod solution {
             {
                 if token.starts_with("weak to ") {
                     let Some(token) = token.strip_prefix("weak to ") else {
-                        return Err(anyhow!("Cannot extract weaknesses from input: {}", token));
+                        bail!("Cannot extract weaknesses from input: {}", token);
                     };
 
                     weaknesses = token
@@ -164,7 +151,7 @@ mod solution {
                         .collect::<Result<Vec<_>>>()?;
                 } else if token.starts_with("immune to ") {
                     let Some(token) = token.strip_prefix("immune to ") else {
-                        return Err(anyhow!("Cannot extract immunities from input: {}", token));
+                        bail!("Cannot extract immunities from input: {}", token);
                     };
 
                     immunities = token
@@ -172,7 +159,7 @@ mod solution {
                         .map(str::parse)
                         .collect::<Result<Vec<_>>>()?;
                 } else {
-                    return Err(anyhow!("Invalid weaknesses or immunities: {}", token));
+                    bail!("Invalid weaknesses or immunities: {}", token);
                 }
             }
 
@@ -207,16 +194,16 @@ mod solution {
 
     fn parse_input_into_groups(input: &str) -> Result<Vec<Group>> {
         let Some((immune_system, infection)) = input.split_once("\n\n") else {
-            return Err(anyhow!(
+            bail!(
                 "Cannot split input into immune system and infection: {}",
                 input
-            ));
+            );
         };
         if !immune_system.starts_with("Immune System:\n") {
-            return Err(anyhow!("Invalid immune system: {}", immune_system));
+            bail!("Invalid immune system: {}", immune_system);
         }
         if !infection.starts_with("Infection:\n") {
-            return Err(anyhow!("Invalid infection: {}", infection));
+            bail!("Invalid infection: {}", infection);
         }
 
         let mut groups = immune_system
@@ -287,7 +274,7 @@ mod solution {
     /// Arranges the given groups by attack order.
     fn attack_order(groups: &[Group]) -> Vec<GroupId> {
         let mut attack_order = groups.iter().collect::<Vec<_>>();
-        attack_order.sort_by_key(|b| Reverse(b.initiative));
+        attack_order.sort_by_key(|b| std::cmp::Reverse(b.initiative));
 
         attack_order.into_iter().map(|group| group.id).collect()
     }

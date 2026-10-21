@@ -11,10 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::{max, min},
-        collections::HashMap,
-    };
+    use std::collections::HashMap;
 
     use anyhow::{Context, Result, bail};
     use itertools::Itertools;
@@ -156,13 +153,13 @@ mod solution {
                         let entry = next_optimal_paths
                             .entry((*node, new_node_bit_field))
                             .or_insert(u32::MAX);
-                        *entry = min(*entry, distance + distances[&(last_node, *node)]);
+                        *entry = std::cmp::min(*entry, distance + distances[&(last_node, *node)]);
                     }
                     Search::LongestPath => {
                         let entry = next_optimal_paths
                             .entry((*node, new_node_bit_field))
                             .or_insert(0);
-                        *entry = max(*entry, distance + distances[&(last_node, *node)]);
+                        *entry = std::cmp::max(*entry, distance + distances[&(last_node, *node)]);
                     }
                 }
             }

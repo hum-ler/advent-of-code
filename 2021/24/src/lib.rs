@@ -107,7 +107,7 @@ mod solution {
     }
 
     enum Instruction {
-        #[allow(unused)]
+        #[allow(dead_code)]
         Inp(Register),
 
         Add(Register, Variable),

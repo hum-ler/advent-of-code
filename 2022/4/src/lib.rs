@@ -58,7 +58,7 @@ mod solution {
         let start = start.parse()?;
         let last = last.parse()?;
 
-        Ok(RangeInclusive { start, last })
+        Ok((start..=last).into())
     }
 
     /// Checks whether either range is a subset of the other.

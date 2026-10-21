@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::HashSet, str::FromStr};
+    use std::collections::HashSet;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<isize> {
         let (mut plants, rules) = parse_input_into_plants_and_rules(input)?;
@@ -79,10 +79,7 @@ mod solution {
             .strip_prefix("initial state: ")
             .and_then(|s| s.split_once("\n\n"))
         else {
-            return Err(anyhow!(
-                "Cannot split input into plants and rules: {}",
-                input
-            ));
+            bail!("Cannot split input into plants and rules: {}", input);
         };
 
         let plants = plants.parse()?;
@@ -91,10 +88,7 @@ mod solution {
             .lines()
             .map(|line| {
                 let Some((pattern, result)) = line.split_once(" => ") else {
-                    return Err(anyhow!(
-                        "Cannot split input into pattern and result: {}",
-                        line
-                    ));
+                    bail!("Cannot split input into pattern and result: {}", line);
                 };
 
                 if result == "#" {
@@ -108,11 +102,7 @@ mod solution {
                         .collect::<Result<Vec<_>>>()?;
 
                     if pattern.len() != 5 {
-                        return Err(anyhow!(
-                            "Invalid pattern len ({}): {:?}",
-                            pattern.len(),
-                            pattern
-                        ));
+                        bail!("Invalid pattern len ({}): {:?}", pattern.len(), pattern);
                     }
                     let pattern: [bool; 5] = pattern
                         .try_into()
@@ -139,7 +129,7 @@ mod solution {
         zero_ptr: isize,
     }
 
-    impl FromStr for Plants {
+    impl std::str::FromStr for Plants {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -171,14 +161,14 @@ mod solution {
 
             // Trim empty pots.
             if pots.iter().all(|pot| !*pot) {
-                return Err(anyhow!("pots is empty"));
+                bail!("pots is empty");
             }
             let Some(tail_pos) = pots.iter().rposition(|pot| *pot) else {
-                return Err(anyhow!("Cannot find tail pos"));
+                bail!("Cannot find tail pos");
             };
             pots.truncate(tail_pos + 1);
             let Some(head_pos) = pots.iter().position(|pot| *pot) else {
-                return Err(anyhow!("Cannot find head pos"));
+                bail!("Cannot find head pos");
             };
             let pots = pots.split_off(head_pos);
 

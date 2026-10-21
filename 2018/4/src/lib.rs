@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, collections::HashMap, str::FromStr};
+    use std::{cmp::Ordering, collections::HashMap};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use chrono::{NaiveDate, TimeDelta};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
@@ -24,7 +24,7 @@ mod solution {
         strategy_2(input)
     }
 
-    #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
+    #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
     struct Timestamp {
         date: NaiveDate,
 
@@ -39,34 +39,28 @@ mod solution {
         Wake(Timestamp),
     }
 
-    impl FromStr for Record {
+    impl std::str::FromStr for Record {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let Some((timestamp, details)) = s.strip_prefix('[').and_then(|s| s.split_once("] "))
             else {
-                return Err(anyhow!("Cannot split input into timestamp and details"));
+                bail!("Cannot split input into timestamp and details");
             };
 
             let Some((date, time)) = timestamp.split_once(' ') else {
-                return Err(anyhow!(
-                    "Cannot split input into date and time: {}",
-                    timestamp
-                ));
+                bail!("Cannot split input into date and time: {}", timestamp);
             };
 
             let &[year, month, day] = date.split_terminator('-').collect::<Vec<_>>().as_slice()
             else {
-                return Err(anyhow!(
-                    "Cannot split input into year, month and day: {}",
-                    date
-                ));
+                bail!("Cannot split input into year, month and day: {}", date);
             };
             let mut date = NaiveDate::from_ymd_opt(year.parse()?, month.parse()?, day.parse()?)
                 .ok_or(anyhow!("Cannot convert date: {}", date))?;
 
             let Some((hour, minute)) = time.split_once(':') else {
-                return Err(anyhow!("Cannot split input into hour and minute: {}", time));
+                bail!("Cannot split input into hour and minute: {}", time);
             };
             let hour = hour.parse::<u8>()?;
             let minute = minute.parse::<u8>()?;
@@ -76,7 +70,7 @@ mod solution {
                     let Some((guard_id, _)) =
                         s.strip_prefix("Guard #").and_then(|s| s.split_once(' '))
                     else {
-                        return Err(anyhow!("Cannot extract guard ID from input: {}", s));
+                        bail!("Cannot extract guard ID from input: {}", s);
                     };
                     let guard_id = guard_id.parse()?;
 
@@ -130,7 +124,7 @@ mod solution {
             .iter()
             .max_by_key(|(_, minutes)| minutes.iter().sum::<u32>())
         else {
-            return Err(anyhow!("Cannot find guard that sleeps the most"));
+            bail!("Cannot find guard that sleeps the most");
         };
 
         let Some(sleepist_minute) = sleepiest_guard_table
@@ -139,7 +133,7 @@ mod solution {
             .max_by_key(|t| t.1)
             .map(|t| t.0)
         else {
-            return Err(anyhow!("Cannot find minute that guard sleeps the most"));
+            bail!("Cannot find minute that guard sleeps the most");
         };
 
         Ok(sleepiest_guard_id * sleepist_minute as u32)
@@ -154,9 +148,7 @@ mod solution {
         let Some((sleepiest_guard_id, sleepiest_guard_table)) =
             table.iter().max_by_key(|(_, minutes)| minutes.iter().max())
         else {
-            return Err(anyhow!(
-                "Cannot find guard that sleeps most frequently at a specific minute"
-            ));
+            bail!("Cannot find guard that sleeps most frequently at a specific minute");
         };
 
         let Some(sleepist_minute) = sleepiest_guard_table
@@ -165,7 +157,7 @@ mod solution {
             .max_by_key(|t| t.1)
             .map(|t| t.0)
         else {
-            return Err(anyhow!("Cannot find minute that guard sleeps the most"));
+            bail!("Cannot find minute that guard sleeps the most");
         };
 
         Ok(sleepiest_guard_id * sleepist_minute as u32)
@@ -186,7 +178,7 @@ mod solution {
                     if let Some(sleep_minute) = timestamp.minute {
                         curr_sleep_minute = sleep_minute;
                     } else {
-                        return Err(anyhow!("Invalid sleep record: {:?}", record));
+                        bail!("Invalid sleep record: {:?}", record);
                     }
                 }
                 Record::Wake(timestamp) => {
@@ -195,7 +187,7 @@ mod solution {
                             table.entry(curr_guard_id).or_insert([0; 60])[minute as usize] += 1;
                         }
                     } else {
-                        return Err(anyhow!("Invalid wake record: {:?}", record));
+                        bail!("Invalid wake record: {:?}", record);
                     }
                 }
             }

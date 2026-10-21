@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::ops::{Mul, Rem};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         // See https://en.wikipedia.org/wiki/Linear_congruential_generator.
@@ -99,15 +99,15 @@ mod solution {
             } else if line.starts_with("Generator B starts with ") {
                 b_start = line.strip_prefix("Generator B starts with ");
             } else {
-                return Err(anyhow!("Invalid input: {}", line));
+                bail!("Invalid input: {}", line);
             }
         }
 
         let Some(a_start) = a_start else {
-            return Err(anyhow!("Cannot get start value for generator A"));
+            bail!("Cannot get start value for generator A");
         };
         let Some(b_start) = b_start else {
-            return Err(anyhow!("Cannot get start value for generator B"));
+            bail!("Cannot get start value for generator B");
         };
 
         let a_start_value = a_start.parse()?;

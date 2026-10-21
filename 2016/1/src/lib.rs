@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::{collections::HashSet, str::FromStr};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let mut movement = Movement::from_str(input)?;
@@ -115,7 +115,7 @@ mod solution {
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let Some((turn, distance)) = s.split_at_checked(1) else {
-                return Err(anyhow!("Cannot split input into turn and distance: {}", s));
+                bail!("Cannot split input into turn and distance: {}", s);
             };
 
             let distance = distance.parse()?;

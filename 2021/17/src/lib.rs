@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, ops::RangeInclusive, str::FromStr};
+    use std::{cmp::Ordering, range::RangeInclusive};
 
     use anyhow::{Result, bail};
 
@@ -45,7 +45,7 @@ mod solution {
 
         let target_area = input.parse::<TargetArea>()?;
 
-        let Some(y_max) = target_area.y_range.start().abs().checked_sub(1) else {
+        let Some(y_max) = target_area.y_range.start.abs().checked_sub(1) else {
             bail!("Cannot calculate y_max");
         };
 
@@ -60,13 +60,13 @@ mod solution {
 
         let target_area = input.parse::<TargetArea>()?;
 
-        let y_min = *target_area.y_range.start();
-        let Some(y_max) = target_area.y_range.start().abs().checked_sub(1) else {
+        let y_min = target_area.y_range.start;
+        let Some(y_max) = target_area.y_range.start.abs().checked_sub(1) else {
             bail!("Cannot calculate y_max");
         };
 
         let x_min = 1;
-        let x_max = *target_area.x_range.end();
+        let x_max = target_area.x_range.last;
 
         Ok((x_min..=x_max)
             .flat_map(|x| {
@@ -89,7 +89,7 @@ mod solution {
         y_range: RangeInclusive<i32>,
     }
 
-    impl FromStr for TargetArea {
+    impl std::str::FromStr for TargetArea {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -100,19 +100,19 @@ mod solution {
                 bail!("Cannot split input into x-range and y-range: {}", s);
             };
 
-            let Some((x_start, x_end)) = x_range.split_once("..") else {
-                bail!("Cannot split input into x-start and x-end: {}", x_range);
+            let Some((x_start, x_last)) = x_range.split_once("..") else {
+                bail!("Cannot split input into x-start and x-last: {}", x_range);
             };
             let x_start = x_start.parse()?;
-            let x_end = x_end.parse()?;
-            let x_range = x_start..=x_end;
+            let x_last = x_last.parse()?;
+            let x_range = (x_start..=x_last).into();
 
-            let Some((y_start, y_end)) = y_range.split_once("..") else {
-                bail!("Cannot split input into y-start and y-end: {}", y_range);
+            let Some((y_start, y_last)) = y_range.split_once("..") else {
+                bail!("Cannot split input into y-start and y-last: {}", y_range);
             };
             let y_start = y_start.parse()?;
-            let y_end = y_end.parse()?;
-            let y_range = y_start..=y_end;
+            let y_last = y_last.parse()?;
+            let y_range = (y_start..=y_last).into();
 
             Ok(Self { x_range, y_range })
         }
@@ -163,7 +163,7 @@ mod solution {
         /// Checks whether the given probe [Pos] has already travelled too far to hit the
         /// [TargetArea].
         fn is_beyond_reach(&self, probe: &Pos) -> bool {
-            &probe.0 > self.x_range.end() || &probe.1 < self.y_range.start()
+            probe.0 > self.x_range.last || probe.1 < self.y_range.start
         }
     }
 

@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
     use itertools::Itertools;
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -44,7 +44,7 @@ mod solution {
             .map(str::parse)
             .collect::<Result<Vec<_>, _>>()?;
         if sides.len() != 3 {
-            return Err(anyhow!("Invalid input: {}", s));
+            bail!("Invalid input: {}", s);
         }
 
         Ok((sides[0], sides[1], sides[2]))
@@ -68,7 +68,7 @@ mod solution {
             .map(|line| parse_triangle(line))
             .collect::<Result<Vec<_>>>()?;
         if temp_triangles.len() != 3 {
-            return Err(anyhow!("Invalid chunk: {:?}", chunk));
+            bail!("Invalid chunk: {:?}", chunk);
         }
 
         Ok([

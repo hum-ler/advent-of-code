@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::{HashMap, HashSet};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         let mut banks = input
@@ -51,10 +51,10 @@ mod solution {
 
     fn redistribute_blocks(mut banks: Vec<u32>) -> Result<Vec<u32>> {
         let Some(&max) = banks.iter().max() else {
-            return Err(anyhow!("Cannot find max blocks: {:?}", banks));
+            bail!("Cannot find max blocks: {:?}", banks);
         };
         let Some(pos) = banks.iter().position(|bank| *bank == max) else {
-            return Err(anyhow!("Cannot find bank with max blocks: {}", max));
+            bail!("Cannot find bank with max blocks: {}", max);
         };
 
         let len = banks.len();

@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::{BTreeMap, HashMap};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let pos = simulate_until_crash(input)?;
@@ -67,7 +67,7 @@ mod solution {
             }
 
             if carts.is_empty() {
-                return Err(anyhow!("All carts are removed"));
+                bail!("All carts are removed");
             }
 
             if carts.len() == 1 {
@@ -122,7 +122,7 @@ mod solution {
                 Direction::Up => {
                     // Find next pos.
                     if self.pos.1 == 0 {
-                        return Err(anyhow!("y out of bounds"));
+                        bail!("y out of bounds");
                     }
                     let next_pos = (self.pos.0, self.pos.1 - 1);
 
@@ -136,7 +136,7 @@ mod solution {
                             NextTurn::Straight => (Direction::Up, NextTurn::Right),
                             NextTurn::Right => (Direction::Right, NextTurn::Left),
                         },
-                        _ => return Err(anyhow!("Invalid track at: {:?}", next_pos)),
+                        _ => bail!("Invalid track at: {:?}", next_pos),
                     };
 
                     // Update cart.
@@ -156,7 +156,7 @@ mod solution {
                             NextTurn::Straight => (Direction::Right, NextTurn::Right),
                             NextTurn::Right => (Direction::Down, NextTurn::Left),
                         },
-                        _ => return Err(anyhow!("Invalid track at: {:?}", next_pos)),
+                        _ => bail!("Invalid track at: {:?}", next_pos),
                     };
 
                     self.pos = next_pos;
@@ -175,7 +175,7 @@ mod solution {
                             NextTurn::Straight => (Direction::Down, NextTurn::Right),
                             NextTurn::Right => (Direction::Left, NextTurn::Left),
                         },
-                        _ => return Err(anyhow!("Invalid track at: {:?}", next_pos)),
+                        _ => bail!("Invalid track at: {:?}", next_pos),
                     };
 
                     self.pos = next_pos;
@@ -184,7 +184,7 @@ mod solution {
                 }
                 Direction::Left => {
                     if self.pos.0 == 0 {
-                        return Err(anyhow!("x out of bounds"));
+                        bail!("x out of bounds");
                     }
                     let next_pos = (self.pos.0 - 1, self.pos.1);
 
@@ -197,7 +197,7 @@ mod solution {
                             NextTurn::Straight => (Direction::Left, NextTurn::Right),
                             NextTurn::Right => (Direction::Up, NextTurn::Left),
                         },
-                        _ => return Err(anyhow!("Invalid track at: {:?}", next_pos)),
+                        _ => bail!("Invalid track at: {:?}", next_pos),
                     };
 
                     self.pos = next_pos;
@@ -269,7 +269,7 @@ mod solution {
                         });
                         tracks.entry(pos).or_insert(Track::Horizontal);
                     }
-                    _ => return Err(anyhow!("Invalid track: {}", ch)),
+                    _ => bail!("Invalid track: {}", ch),
                 }
             }
         }

@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::HashMap, str::FromStr};
+    use std::collections::HashMap;
 
     use anyhow::{Context, Result};
     use pathfinding::prelude::{bfs, dijkstra};
@@ -66,7 +66,7 @@ mod solution {
         keys_count: usize,
     }
 
-    impl FromStr for Tunnels {
+    impl std::str::FromStr for Tunnels {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

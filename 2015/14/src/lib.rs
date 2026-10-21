@@ -11,11 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::{max, min},
-        collections::HashMap,
-        str::FromStr,
-    };
+    use std::{cmp::max, collections::HashMap};
 
     use anyhow::{Context, Result, bail};
 
@@ -36,7 +32,7 @@ mod solution {
         period: u32,
     }
 
-    impl FromStr for Reindeer {
+    impl std::str::FromStr for Reindeer {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -44,7 +40,7 @@ mod solution {
                 bail!("Cannot split input into speed and durations: {}", s);
             };
 
-            let Some((_, speed)) = speed.rsplit_once(" ") else {
+            let Some((_, speed)) = speed.rsplit_once(' ') else {
                 bail!("Cannot extract speed: {}", speed);
             };
             let speed = speed.parse()?;
@@ -78,7 +74,7 @@ mod solution {
             let remaining_seconds = time % self.period;
 
             let total_flight_time = complete_cycles * self.flight_duration
-                + min(self.flight_duration, remaining_seconds);
+                + std::cmp::min(self.flight_duration, remaining_seconds);
 
             self.speed * total_flight_time
         }

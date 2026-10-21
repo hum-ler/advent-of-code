@@ -9,7 +9,7 @@ pub fn part_1(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::{HashMap, HashSet};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         TuringMachine::try_from(input)?.run()
@@ -31,29 +31,23 @@ mod solution {
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             let lines = value.lines().collect::<Vec<_>>();
             if lines.len() != 9 {
-                return Err(anyhow!("Invalid state: {}", value));
+                bail!("Invalid state: {}", value);
             }
 
             let Some(id) = lines[0]
                 .strip_prefix("In state ")
                 .and_then(|s| s.strip_suffix(':'))
             else {
-                return Err(anyhow!("Cannot extract ID from input: {}", lines[0]));
+                bail!("Cannot extract ID from input: {}", lines[0]);
             };
 
             if !lines[2].starts_with("    - Write the value ") {
-                return Err(anyhow!(
-                    "Cannot extract value if 0 from input: {}",
-                    lines[2]
-                ));
+                bail!("Cannot extract value if 0 from input: {}", lines[2]);
             }
             let value_if_zero = lines[2].ends_with("1.");
 
             if !lines[3].starts_with("    - Move one slot to the ") {
-                return Err(anyhow!(
-                    "Cannot extract offset if 0 from input: {}",
-                    lines[3]
-                ));
+                bail!("Cannot extract offset if 0 from input: {}", lines[3]);
             }
             let offset_if_zero = if lines[3].ends_with("left.") { -1 } else { 1 };
 
@@ -61,25 +55,16 @@ mod solution {
                 .strip_prefix("    - Continue with state ")
                 .and_then(|s| s.strip_suffix('.'))
             else {
-                return Err(anyhow!(
-                    "Cannot extract state if 0 from input: {}",
-                    lines[4]
-                ));
+                bail!("Cannot extract state if 0 from input: {}", lines[4]);
             };
 
             if !lines[6].starts_with("    - Write the value ") {
-                return Err(anyhow!(
-                    "Cannot extract value if 1 from input: {}",
-                    lines[6]
-                ));
+                bail!("Cannot extract value if 1 from input: {}", lines[6]);
             }
             let value_if_one = lines[6].ends_with("1.");
 
             if !lines[7].starts_with("    - Move one slot to the ") {
-                return Err(anyhow!(
-                    "Cannot extract offset if 1 from input: {}",
-                    lines[7]
-                ));
+                bail!("Cannot extract offset if 1 from input: {}", lines[7]);
             }
             let offset_if_one = if lines[7].ends_with("left.") { -1 } else { 1 };
 
@@ -87,10 +72,7 @@ mod solution {
                 .strip_prefix("    - Continue with state ")
                 .and_then(|s| s.strip_suffix('.'))
             else {
-                return Err(anyhow!(
-                    "Cannot extract state if 1 from input: {}",
-                    lines[8]
-                ));
+                bail!("Cannot extract state if 1 from input: {}", lines[8]);
             };
 
             Ok(Self {
@@ -121,31 +103,28 @@ mod solution {
 
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             let Some((header, states)) = value.split_once("\n\n") else {
-                return Err(anyhow!(
-                    "Cannot split input into header and states: {}",
-                    value
-                ));
+                bail!("Cannot split input into header and states: {}", value);
             };
 
             let lines = header.lines().collect::<Vec<_>>();
             if lines.len() != 2 {
-                return Err(anyhow!("Invalid header: {}", header));
+                bail!("Invalid header: {}", header);
             }
 
             let Some(state) = lines[0]
                 .strip_prefix("Begin in state ")
                 .and_then(|s| s.strip_suffix('.'))
             else {
-                return Err(anyhow!("Cannot extract state from input: {}", lines[0]));
+                bail!("Cannot extract state from input: {}", lines[0]);
             };
             let Some(diagnostic_checksum) = lines[1]
                 .strip_prefix("Perform a diagnostic checksum after ")
                 .and_then(|s| s.strip_suffix(" steps."))
             else {
-                return Err(anyhow!(
+                bail!(
                     "Cannot extract diagnostic checksum from input: {}",
                     lines[1]
-                ));
+                );
             };
             let diagnostic_checksum = diagnostic_checksum.parse()?;
 
@@ -183,7 +162,7 @@ mod solution {
         /// [TuringMachine::state] where necessary.
         fn step(&mut self) -> Result<()> {
             let Some(state) = self.states.get(self.state) else {
-                return Err(anyhow!("Cannot retrieve state: {}", self.state));
+                bail!("Cannot retrieve state: {}", self.state);
             };
 
             if self.tape_ones.contains(&self.tape_index) {

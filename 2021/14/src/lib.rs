@@ -11,11 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        collections::HashMap,
-        iter::Sum,
-        ops::{Add, Sub},
-    };
+    use std::collections::HashMap;
 
     use anyhow::{Result, anyhow, bail};
 
@@ -53,7 +49,7 @@ mod solution {
         counts: [usize; 26],
     }
 
-    impl Add for Tally {
+    impl std::ops::Add for Tally {
         type Output = Self;
 
         fn add(mut self, rhs: Self) -> Self::Output {
@@ -61,14 +57,14 @@ mod solution {
                 .iter_mut()
                 .zip(rhs.counts)
                 .for_each(|(first_count, second_count)| {
-                    *first_count = first_count.saturating_add(second_count)
+                    *first_count = first_count.saturating_add(second_count);
                 });
 
             self
         }
     }
 
-    impl Sub for Tally {
+    impl std::ops::Sub for Tally {
         type Output = Self;
 
         fn sub(mut self, rhs: Self) -> Self::Output {
@@ -76,14 +72,14 @@ mod solution {
                 .iter_mut()
                 .zip(rhs.counts)
                 .for_each(|(first_count, second_count)| {
-                    *first_count = first_count.saturating_sub(second_count)
+                    *first_count = first_count.saturating_sub(second_count);
                 });
 
             self
         }
     }
 
-    impl Sum for Tally {
+    impl std::iter::Sum for Tally {
         fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
             iter.fold(Default::default(), |acc, tally| acc + tally)
         }

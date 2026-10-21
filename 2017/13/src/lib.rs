@@ -11,9 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let scanners = input
@@ -51,12 +49,12 @@ mod solution {
         range: u32,
     }
 
-    impl FromStr for Scanner {
+    impl std::str::FromStr for Scanner {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let Some((depth, range)) = s.split_once(": ") else {
-                return Err(anyhow!("Cannot split input into depth and range: {}", s));
+                bail!("Cannot split input into depth and range: {}", s);
             };
 
             let depth = depth.parse()?;

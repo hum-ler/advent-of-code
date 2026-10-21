@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::max, collections::HashSet, str::FromStr};
+    use std::collections::HashSet;
 
     use anyhow::{Result, anyhow, bail};
 
@@ -46,7 +46,7 @@ mod solution {
         max_y: usize,
     }
 
-    impl FromStr for Cave {
+    impl std::str::FromStr for Cave {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -62,7 +62,7 @@ mod solution {
             let max_y = rocks_ends
                 .iter()
                 .flatten()
-                .fold(0, |acc, (_, y)| max(acc, *y));
+                .fold(0, |acc, (_, y)| std::cmp::max(acc, *y));
 
             let obstacles = rocks_ends
                 .into_iter()

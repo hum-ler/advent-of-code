@@ -17,7 +17,7 @@ mod solution {
         str::FromStr,
     };
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let mut points = input.lines().map(str::parse).collect::<Result<Vec<_>>>()?;
@@ -52,7 +52,7 @@ mod solution {
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let Some((x, y)) = s.split_once(',') else {
-                return Err(anyhow!("Cannot split input into x and y: {}", s));
+                bail!("Cannot split input into x and y: {}", s);
             };
 
             let x = x.trim().parse()?;
@@ -76,7 +76,7 @@ mod solution {
                 .and_then(|s| s.strip_suffix('>'))
                 .and_then(|s| s.split_once("> velocity=<"))
             else {
-                return Err(anyhow!("Cannot split input into pos and velocity: {}", s));
+                bail!("Cannot split input into pos and velocity: {}", s);
             };
 
             let pos = pos.parse()?;

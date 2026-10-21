@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::{HashMap, VecDeque};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<i64> {
         let mut program = SoundProgram::try_from(input)?;
@@ -87,7 +87,7 @@ mod solution {
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             if value.starts_with("snd ") {
                 let Some(argument) = value.strip_prefix("snd ") else {
-                    return Err(anyhow!("Cannot extract argument from input: {}", value));
+                    bail!("Cannot extract argument from input: {}", value);
                 };
 
                 let argument = argument.into();
@@ -97,7 +97,7 @@ mod solution {
                 let Some((argument_1, argument_2)) =
                     value.strip_prefix("set ").and_then(|s| s.split_once(' '))
                 else {
-                    return Err(anyhow!("Cannot split input into arguments: {}", value));
+                    bail!("Cannot split input into arguments: {}", value);
                 };
 
                 let argument_1 = argument_1.into();
@@ -108,7 +108,7 @@ mod solution {
                 let Some((argument_1, argument_2)) =
                     value.strip_prefix("add ").and_then(|s| s.split_once(' '))
                 else {
-                    return Err(anyhow!("Cannot split input into arguments: {}", value));
+                    bail!("Cannot split input into arguments: {}", value);
                 };
 
                 let argument_1 = argument_1.into();
@@ -119,7 +119,7 @@ mod solution {
                 let Some((argument_1, argument_2)) =
                     value.strip_prefix("mul ").and_then(|s| s.split_once(' '))
                 else {
-                    return Err(anyhow!("Cannot split input into arguments: {}", value));
+                    bail!("Cannot split input into arguments: {}", value);
                 };
 
                 let argument_1 = argument_1.into();
@@ -130,7 +130,7 @@ mod solution {
                 let Some((argument_1, argument_2)) =
                     value.strip_prefix("mod ").and_then(|s| s.split_once(' '))
                 else {
-                    return Err(anyhow!("Cannot split input into arguments: {}", value));
+                    bail!("Cannot split input into arguments: {}", value);
                 };
 
                 let argument_1 = argument_1.into();
@@ -139,7 +139,7 @@ mod solution {
                 Ok(Self::Mod(argument_1, argument_2))
             } else if value.starts_with("rcv ") {
                 let Some(argument) = value.strip_prefix("rcv ") else {
-                    return Err(anyhow!("Cannot extract argument from input: {}", value));
+                    bail!("Cannot extract argument from input: {}", value);
                 };
 
                 let argument = argument.into();
@@ -149,7 +149,7 @@ mod solution {
                 let Some((argument_1, argument_2)) =
                     value.strip_prefix("jgz ").and_then(|s| s.split_once(' '))
                 else {
-                    return Err(anyhow!("Cannot split input into arguments: {}", value));
+                    bail!("Cannot split input into arguments: {}", value);
                 };
 
                 let argument_1 = argument_1.into();
@@ -200,7 +200,7 @@ mod solution {
                     }
                 }
                 Self::Set(..) | Self::Add(..) | Self::Mul(..) | Self::Mod(..) => {
-                    return Err(anyhow!("Invalid instruction: {:?}", self));
+                    bail!("Invalid instruction: {:?}", self);
                 }
             }
 
@@ -298,7 +298,7 @@ mod solution {
                         }
                     }
                     Instruction::Rcv(..) => {
-                        return Err(anyhow!("Attempt to rcv to value argument"));
+                        bail!("Attempt to rcv to value argument");
                     }
                     instruction => {
                         instruction.exec(&mut self.registers, &mut self.ip)?;

@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::max, str::FromStr};
+    use std::cmp::max;
 
     use anyhow::{Context, Result, bail};
     use pathfinding::prelude::bfs;
@@ -111,7 +111,7 @@ mod solution {
         }
     }
 
-    impl FromStr for Valley {
+    impl std::str::FromStr for Valley {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

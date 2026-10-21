@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::{collections::HashMap, str::FromStr};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u8> {
         let bots = parse_input_into_bots(input)?;
@@ -46,8 +46,8 @@ mod solution {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
-            let Some((sub_type, id)) = s.split_once(" ") else {
-                return Err(anyhow!("Cannot split input into type and id: {}", s));
+            let Some((sub_type, id)) = s.split_once(' ') else {
+                bail!("Cannot split input into type and id: {}", s);
             };
 
             let id = id.parse()?;
@@ -77,14 +77,14 @@ mod solution {
                 .strip_prefix("bot ")
                 .and_then(|s| s.split_once(" gives low to "))
             else {
-                return Err(anyhow!("Cannot split input into id and connections: {}", s));
+                bail!("Cannot split input into id and connections: {}", s);
             };
 
             let Some((output_low, output_high)) = connections.split_once(" and high to ") else {
-                return Err(anyhow!(
+                bail!(
                     "Cannot split input into low and high outputs: {}",
                     connections
-                ));
+                );
             };
 
             let id = id.parse()?;
@@ -176,7 +176,7 @@ mod solution {
                     .strip_prefix("value ")
                     .and_then(|s| s.split_once(" goes to bot "))
                 else {
-                    return Err(anyhow!("Cannot split input into value and id: {}", line));
+                    bail!("Cannot split input into value and id: {}", line);
                 };
 
                 let id = id.parse()?;

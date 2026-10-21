@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Ordering, collections::HashMap, str::FromStr};
+    use std::{cmp::Ordering, collections::HashMap};
 
     use anyhow::{Result, bail};
 
@@ -60,7 +60,7 @@ mod solution {
         end: Point,
     }
 
-    impl FromStr for Line {
+    impl std::str::FromStr for Line {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

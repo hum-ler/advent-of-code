@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use pathfinding::prelude::dijkstra;
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -34,7 +34,7 @@ mod solution {
         for line in input.lines() {
             if line.starts_with("depth: ") {
                 let Some(token) = line.strip_prefix("depth: ") else {
-                    return Err(anyhow!("Cannot extract depth from input: {}", line));
+                    bail!("Cannot extract depth from input: {}", line);
                 };
 
                 depth = Some(token.parse()?);
@@ -43,20 +43,20 @@ mod solution {
                     .strip_prefix("target: ")
                     .and_then(|s| s.split_once(','))
                 else {
-                    return Err(anyhow!("Cannot split input into x and y: {}", line));
+                    bail!("Cannot split input into x and y: {}", line);
                 };
 
                 target = Some((x.parse()?, y.parse()?));
             } else {
-                return Err(anyhow!("Invalid input: {}", line));
+                bail!("Invalid input: {}", line);
             }
         }
 
         let Some(depth) = depth else {
-            return Err(anyhow!("Invalid input (missing depth)"));
+            bail!("Invalid input (missing depth)");
         };
         let Some(target) = target else {
-            return Err(anyhow!("Invalid input (missing target)"));
+            bail!("Invalid input (missing target)");
         };
 
         Ok((depth, target))

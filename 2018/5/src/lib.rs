@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         reduce(input)
@@ -36,7 +36,7 @@ mod solution {
 
         for ch in polymer.chars() {
             if !ch.is_ascii_alphabetic() {
-                return Err(anyhow!("Invalid unit: {}", ch));
+                bail!("Invalid unit: {}", ch);
             }
 
             if let Some(prev_ch) = reduced_polymer.last()

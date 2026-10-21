@@ -63,7 +63,7 @@ mod solution {
         let mut curr_tile = ref_tile;
 
         while !directions.is_empty() {
-            if directions.starts_with("e") {
+            if directions.starts_with('e') {
                 curr_tile.1 += 1;
 
                 directions = &directions[1..];
@@ -76,7 +76,7 @@ mod solution {
                 curr_tile.0 -= 1;
 
                 directions = &directions[2..];
-            } else if directions.starts_with("w") {
+            } else if directions.starts_with('w') {
                 curr_tile.1 -= 1;
 
                 directions = &directions[1..];

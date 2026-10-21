@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::ops::RangeInclusive;
+    use std::range::RangeInclusive;
 
     use anyhow::{Context, Result, bail};
 
@@ -52,8 +52,8 @@ mod solution {
         //   =>       y = y_right = -99 m_right (m_left + 1) / (m_right - m_left)
 
         let range_at_500 = get_range_at_y(&intcode, 0, 500)?;
-        let m_left = 500.0 / *range_at_500.start() as f64;
-        let m_right = 500.0 / *range_at_500.end() as f64;
+        let m_left = 500.0 / range_at_500.start as f64;
+        let m_right = 500.0 / range_at_500.last as f64;
         let x_right = -99.0 * (m_left + 1.0) / (m_right - m_left) - 100.0;
         let y_right = m_right * x_right;
 
@@ -62,18 +62,18 @@ mod solution {
         let y_offset = y_right.ceil() as isize - 5;
         let mut ranges = vec![get_range_at_y(&intcode, x_offset, y_offset)?];
         for y in y_offset + 1.. {
-            let range = get_range_at_y(&intcode, *ranges[(y - y_offset - 1) as usize].start(), y)?;
+            let range = get_range_at_y(&intcode, ranges[(y - y_offset - 1) as usize].start, y)?;
             ranges.push(range);
 
             if ranges.len() >= 100
-                && *ranges[(y - y_offset - 99) as usize].end()
-                    >= ranges[(y - y_offset) as usize].start() + 99
+                && ranges[(y - y_offset - 99) as usize].last
+                    >= ranges[(y - y_offset) as usize].start + 99
             {
                 break;
             }
         }
 
-        Ok(ranges[ranges.len() - 1].start() * 10000 + (ranges.len() - 1 - 99) as isize + y_offset)
+        Ok(ranges[ranges.len() - 1].start * 10000 + (ranges.len() - 1 - 99) as isize + y_offset)
     }
 
     /// Gets the value at pos (x, y).
@@ -100,13 +100,13 @@ mod solution {
         }
 
         let mut start: Option<isize> = None;
-        let mut end: Option<isize> = None;
+        let mut last: Option<isize> = None;
 
         for x in from_x.. {
             match get_value_at_x_y(intcode.clone(), x, y)? {
                 0 => {
                     if start.is_some() {
-                        end = Some(x - 1);
+                        last = Some(x - 1);
                     }
                 }
                 1 => start = start.or(Some(x)),
@@ -114,9 +114,9 @@ mod solution {
             }
 
             if let Some(start) = start
-                && let Some(end) = end
+                && let Some(last) = last
             {
-                return Ok(start..=end);
+                return Ok((start..=last).into());
             }
         }
 

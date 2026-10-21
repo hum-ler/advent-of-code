@@ -922,7 +922,7 @@ mod solution {
                     Direction::Down => Direction::Right,
                     Direction::Left => Direction::Down,
                     Direction::Up => Direction::Left,
-                }
+                };
             }
             Instruction::TurnRight => {
                 state.direction = match state.direction {
@@ -930,7 +930,7 @@ mod solution {
                     Direction::Down => Direction::Left,
                     Direction::Left => Direction::Up,
                     Direction::Up => Direction::Right,
-                }
+                };
             }
         }
     }

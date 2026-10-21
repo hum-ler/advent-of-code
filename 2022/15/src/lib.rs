@@ -11,12 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::{Ordering, max},
-        collections::HashSet,
-        range::RangeInclusive,
-        str::FromStr,
-    };
+    use std::{cmp::Ordering, collections::HashSet, range::RangeInclusive};
 
     use anyhow::{Context, Result, bail};
 
@@ -51,7 +46,7 @@ mod solution {
         beacon: Pos,
     }
 
-    impl FromStr for Pair {
+    impl std::str::FromStr for Pair {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -160,7 +155,9 @@ mod solution {
 
             if let Some(prev_range) = reduced.pop() {
                 if prev_range.last + 1 >= next_range.start {
-                    reduced.push((prev_range.start..=max(prev_range.last, next_range.last)).into());
+                    reduced.push(
+                        (prev_range.start..=std::cmp::max(prev_range.last, next_range.last)).into(),
+                    );
                 } else {
                     reduced.push(prev_range);
                     reduced.push(next_range);

@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::HashMap, str::FromStr};
+    use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         // See https://en.wikipedia.org/wiki/Dihedral_group_of_order_8.
@@ -52,12 +52,12 @@ mod solution {
         Square4([[bool; 4]; 4]),
     }
 
-    impl FromStr for Square {
+    impl std::str::FromStr for Square {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             if !s.is_ascii() {
-                return Err(anyhow!("Invalid input (not ASCII): {}", s));
+                bail!("Invalid input (not ASCII): {}", s);
             }
 
             let pixels = s
@@ -210,7 +210,7 @@ mod solution {
 
             let grid_size = squares.len().isqrt();
             if grid_size == 0 || grid_size * grid_size != squares.len() {
-                return Err(anyhow!("Cannot find grid size"));
+                bail!("Cannot find grid size");
             }
 
             let mut pixels = Vec::new();
@@ -263,9 +263,9 @@ mod solution {
                                     self.pixels[row * 2 + 1][col * 2],
                                     self.pixels[row * 2 + 1][col * 2 + 1],
                                 ],
-                            ]
+                            ];
                         }
-                    })
+                    });
                 });
 
                 squares.into_iter().flatten()
@@ -291,9 +291,9 @@ mod solution {
                                     self.pixels[row * 3 + 2][col * 3 + 1],
                                     self.pixels[row * 3 + 2][col * 3 + 2],
                                 ],
-                            ]
+                            ];
                         }
-                    })
+                    });
                 });
 
                 squares.into_iter().flatten()
@@ -343,10 +343,7 @@ mod solution {
             .lines()
             .map(|line| {
                 let Some((search, replace)) = line.split_once(" => ") else {
-                    return Err(anyhow!(
-                        "Cannot split input into search and replace: {}",
-                        line
-                    ));
+                    bail!("Cannot split input into search and replace: {}", line);
                 };
 
                 let search = search.parse()?;

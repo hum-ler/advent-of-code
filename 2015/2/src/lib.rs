@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::min, str::FromStr};
+    use std::cmp::min;
 
     use anyhow::{Result, bail};
 
@@ -33,7 +33,7 @@ mod solution {
         h: u32,
     }
 
-    impl FromStr for Dim {
+    impl std::str::FromStr for Dim {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

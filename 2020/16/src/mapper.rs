@@ -1,6 +1,6 @@
-use anyhow::{Result, anyhow, bail};
-
 use std::collections::HashSet;
+
+use anyhow::{Result, anyhow, bail};
 
 /// Maps [Field] *names* to the correct col on a [Ticket].
 pub(crate) struct Mapper<'a> {
@@ -110,7 +110,7 @@ impl<'a> Mapper<'a> {
         let count = self.claims.len();
 
         // Process only the first col found because ...
-        if let Some(index) = (0..count).into_iter().find(|index| {
+        if let Some(index) = (0..count).find(|index| {
             self.claims[*index].is_none() && self.rejections[*index].len() + 1 == count
         }) {
             // Get the last remaining possibility.

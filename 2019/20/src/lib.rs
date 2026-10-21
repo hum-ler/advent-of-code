@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::HashMap, str::FromStr};
+    use std::collections::HashMap;
 
     use anyhow::{Context, Result, bail};
     use pathfinding::prelude::bfs;
@@ -50,7 +50,7 @@ mod solution {
         zz: Pos,
     }
 
-    impl FromStr for Maze {
+    impl std::str::FromStr for Maze {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

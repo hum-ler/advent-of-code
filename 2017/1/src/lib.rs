@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let Some(mut sequence) = input
@@ -19,16 +19,13 @@ mod solution {
             .map(|ch| ch.to_digit(10))
             .collect::<Option<Vec<_>>>()
         else {
-            return Err(anyhow!("Cannot parse sequence from input: {}", input));
+            bail!("Cannot parse sequence from input: {}", input);
         };
 
         if let Some(first_digit) = sequence.first() {
             sequence.push(*first_digit);
         } else {
-            return Err(anyhow!(
-                "Cannot get first digit from sequence: {:?}",
-                sequence
-            ));
+            bail!("Cannot get first digit from sequence: {:?}", sequence);
         }
 
         Ok(sequence
@@ -43,11 +40,11 @@ mod solution {
             .map(|ch| ch.to_digit(10))
             .collect::<Option<Vec<_>>>()
         else {
-            return Err(anyhow!("Cannot parse sequence from input: {}", input));
+            bail!("Cannot parse sequence from input: {}", input);
         };
 
         if sequence.len() & 1 != 0 {
-            return Err(anyhow!("Sequence len is not even: {}", sequence.len()));
+            bail!("Sequence len is not even: {}", sequence.len());
         }
 
         let first_half = &sequence[..sequence.len() / 2];

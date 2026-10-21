@@ -75,7 +75,7 @@ mod solution {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
-            let Some((springs, groups)) = s.split_once(" ") else {
+            let Some((springs, groups)) = s.split_once(' ') else {
                 bail!("Cannot split input into springs and groups: {}", s);
             };
 

@@ -11,12 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::{max, min},
-        str::FromStr,
-    };
+    use std::cmp::{max, min};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         let claims = input.lines().map(str::parse).collect::<Result<Vec<_>>>()?;
@@ -101,30 +98,24 @@ mod solution {
         }
     }
 
-    impl FromStr for Claim {
+    impl std::str::FromStr for Claim {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
             let Some((id, pos)) = s.strip_prefix('#').and_then(|s| s.split_once(" @ ")) else {
-                return Err(anyhow!("Cannot split input into ID and pos: {}", s));
+                bail!("Cannot split input into ID and pos: {}", s);
             };
 
             let Some((anchor, dimensions)) = pos.split_once(": ") else {
-                return Err(anyhow!(
-                    "Cannot split input into anchor and dimensions: {}",
-                    pos
-                ));
+                bail!("Cannot split input into anchor and dimensions: {}", pos);
             };
 
             let Some((left, top)) = anchor.split_once(',') else {
-                return Err(anyhow!("Cannot split input into left and top: {}", anchor));
+                bail!("Cannot split input into left and top: {}", anchor);
             };
 
             let Some((width, height)) = dimensions.split_once('x') else {
-                return Err(anyhow!(
-                    "Cannot split input into width and height: {}",
-                    dimensions
-                ));
+                bail!("Cannot split input into width and height: {}", dimensions);
             };
 
             let id = id.parse()?;
@@ -162,11 +153,11 @@ mod solution {
         );
 
         if bottom_right.0 < top_left.0 || bottom_right.1 < top_left.1 {
-            return Err(anyhow!(
+            bail!(
                 "Invalid pos for top_left ({:?}) and bottom_right ({:?})",
                 top_left,
                 bottom_right
-            ));
+            );
         }
 
         Ok(Area {

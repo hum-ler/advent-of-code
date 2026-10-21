@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::min, str::FromStr};
-
     use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
@@ -60,7 +58,7 @@ mod solution {
         damage: u32,
     }
 
-    impl FromStr for Boss {
+    impl std::str::FromStr for Boss {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -176,7 +174,7 @@ mod solution {
         let mut damage = arena.boss.damage;
         if arena.timers[SHIELD].is_some() {
             damage = damage.saturating_sub(7);
-        };
+        }
         if damage == 0 {
             damage = 1;
         }
@@ -233,7 +231,7 @@ mod solution {
         }
 
         if arena.boss.hit_points == 0 {
-            *min_mana = min(*min_mana, mana);
+            *min_mana = std::cmp::min(*min_mana, mana);
             return;
         }
 

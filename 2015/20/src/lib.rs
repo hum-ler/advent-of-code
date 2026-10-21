@@ -77,13 +77,13 @@ mod solution {
         let sum_of_elves = (1..=house.isqrt()).fold(0, |mut acc, i| {
             if house.is_multiple_of(i) {
                 if house / i <= 50 {
-                    acc += i
+                    acc += i;
                 }
 
                 //    house / (house / i) <= 50
                 // =>                   i <= 50
                 if i <= 50 {
-                    acc += house / i
+                    acc += house / i;
                 }
             }
 

@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{array, str::FromStr};
+    use std::array;
 
     use anyhow::{Context, Result, anyhow, bail};
 
@@ -78,7 +78,7 @@ mod solution {
         data: u64,
     }
 
-    impl FromStr for Tile {
+    impl std::str::FromStr for Tile {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

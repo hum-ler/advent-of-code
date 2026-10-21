@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::VecDeque, iter, num::ParseIntError};
+    use std::{collections::VecDeque, iter};
 
     use anyhow::{Context, Result, bail};
 
@@ -21,7 +21,7 @@ mod solution {
             .enumerate()
             // (order, offset)
             .map(|(order, line)| Ok((order, line.parse::<i64>()?)))
-            .collect::<Result<VecDeque<_>, ParseIntError>>()?;
+            .collect::<Result<VecDeque<_>>>()?;
         if nums.len() < 2 {
             bail!("nums is too short");
         }
@@ -51,7 +51,7 @@ mod solution {
             .enumerate()
             // (order, offset)
             .map(|(order, line)| Ok((order, line.parse::<i64>()?)))
-            .collect::<Result<Vec<_>, ParseIntError>>()?;
+            .collect::<Result<Vec<_>>>()?;
         if nums.len() < 2 {
             bail!("nums is too short");
         }

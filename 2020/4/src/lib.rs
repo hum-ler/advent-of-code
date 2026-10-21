@@ -54,7 +54,7 @@ mod solution {
                 .lines()
                 .flat_map(|line| line.split_whitespace())
                 .for_each(|token| {
-                    if let Some((field, data)) = token.split_once(":") {
+                    if let Some((field, data)) = token.split_once(':') {
                         match field {
                             "byr" => passport.byr = Some(data),
                             "iyr" => passport.iyr = Some(data),

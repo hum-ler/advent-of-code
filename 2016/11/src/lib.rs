@@ -2,6 +2,8 @@ use std::fmt::Display;
 
 use anyhow::Result;
 
+mod component_bit_field;
+
 pub fn part_1(input: &str) -> Result<Box<dyn Display>> {
     Ok(Box::new(solution::part_1(input)?))
 }
@@ -10,12 +12,10 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
     Ok(Box::new(solution::part_2(input)?))
 }
 
-mod component_bit_field;
-
 mod solution {
-    use std::{collections::HashMap, hash::Hash};
+    use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
     use pathfinding::prelude::bfs;
 
@@ -32,10 +32,7 @@ mod solution {
     pub(super) fn part_2(input: &str) -> Result<usize> {
         let elements = parse_input_into_elements(input)?;
         if elements.len() > 6 {
-            return Err(anyhow!(
-                "Too many elements for bit field: {}",
-                elements.len()
-            ));
+            bail!("Too many elements for bit field: {}", elements.len());
         }
 
         let elerium = 1 << elements.len();
@@ -78,7 +75,7 @@ mod solution {
                         .strip_prefix("The first floor contains ")
                         .and_then(|s| s.strip_suffix('.'))
                     else {
-                        return Err(anyhow!("Cannot extract components from input: {}", line));
+                        bail!("Cannot extract components from input: {}", line);
                     };
 
                     let components = components
@@ -94,7 +91,7 @@ mod solution {
                         .strip_prefix("The second floor contains ")
                         .and_then(|s| s.strip_suffix('.'))
                     else {
-                        return Err(anyhow!("Cannot extract moveables from input: {}", line));
+                        bail!("Cannot extract moveables from input: {}", line);
                     };
 
                     let components = components
@@ -110,7 +107,7 @@ mod solution {
                         .strip_prefix("The third floor contains ")
                         .and_then(|s| s.strip_suffix('.'))
                     else {
-                        return Err(anyhow!("Cannot extract moveables from input: {}", line));
+                        bail!("Cannot extract moveables from input: {}", line);
                     };
 
                     let components = components
@@ -122,7 +119,7 @@ mod solution {
                     containment_area.floors[2] =
                         component_bit_field::components(&components, elements)?;
                 } else {
-                    return Err(anyhow!("Invalid input: {}", line));
+                    bail!("Invalid input: {}", line);
                 }
             }
 
@@ -162,7 +159,7 @@ mod solution {
                     .strip_suffix('.')
                     .and_then(|s| s.split_once(" contains "))
                 else {
-                    return Err(anyhow!("Cannot extract components from input: {}", line));
+                    bail!("Cannot extract components from input: {}", line);
                 };
 
                 Ok(components

@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
     use anyhow::{Context, Result, anyhow};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -35,7 +33,7 @@ mod solution {
         DealWithIncrement(usize),
     }
 
-    impl FromStr for Technique {
+    impl std::str::FromStr for Technique {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -69,7 +67,7 @@ mod solution {
                     Technique::DealIntoNewStack => deal_into_new_stack(deck),
                     Technique::Cut(n) => cut_n(deck, *n),
                     Technique::DealWithIncrement(n) => deal_with_increment_n(deck, *n),
-                }
+                };
             }
         }
 

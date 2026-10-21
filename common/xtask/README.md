@@ -30,7 +30,7 @@ cargo xtask <YEAR> <DAY>
 
 Example:
 ```bash
-cargo xtask 2026 1
+cargo xtask 2025 1
 ```
 
 This command will:

@@ -1,6 +1,6 @@
 use std::collections::VecDeque;
 
-use anyhow::{Result, anyhow};
+use anyhow::{Result, anyhow, bail};
 
 /// Processes the given circular list using the "Knot Hash" method.
 ///
@@ -16,12 +16,12 @@ pub fn process_circular_list<T>(
 ) -> Result<()> {
     let len = list.len();
     if len < 2 {
-        return Err(anyhow!("List len is too short: {}", len));
+        bail!("List len is too short: {}", len);
     }
 
     for length in lengths {
         if *length > len {
-            return Err(anyhow!("Length is too long: {}", length));
+            bail!("Length is too long: {}", length);
         }
 
         // Manage the list by:
@@ -53,7 +53,7 @@ pub fn process_circular_list<T>(
 /// Returns a 32-char lowercase hexadecimal String.
 pub fn knot_hash(input: &str) -> Result<String> {
     if !input.is_ascii() {
-        return Err(anyhow!("Invalid input (not ASCII): {}", input));
+        bail!("Invalid input (not ASCII): {}", input);
     }
 
     let mut lengths = input.bytes().map(|byte| byte as usize).collect::<Vec<_>>();

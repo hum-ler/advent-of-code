@@ -25,7 +25,7 @@ mod solution {
             .into_iter()
             .map(|mut secret| {
                 for _ in 0..2000 {
-                    secret = evolve(secret)
+                    secret = evolve(secret);
                 }
 
                 secret

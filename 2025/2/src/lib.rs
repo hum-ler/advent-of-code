@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::ops::RangeInclusive;
+    use std::range::RangeInclusive;
 
     use anyhow::{Result, bail};
 
@@ -37,20 +37,23 @@ mod solution {
         input
             .split_terminator(',')
             .map(|token| {
-                let Some((start, end)) = token.split_once('-') else {
-                    bail!("Cannot split input into start and end: {}", token);
+                let Some((start, last)) = token.split_once('-') else {
+                    bail!("Cannot split input into start and last: {}", token);
                 };
 
                 let start = start.parse()?;
-                let end = end.parse()?;
+                let last = last.parse()?;
 
-                Ok(start..=end)
+                Ok((start..=last).into())
             })
             .collect()
     }
 
     fn invalid_ids_that_are_repeated_twice(range: RangeInclusive<u64>) -> Vec<u64> {
-        range.filter(|id| is_repeated_twice(*id)).collect()
+        range
+            .into_iter()
+            .filter(|id| is_repeated_twice(*id))
+            .collect()
     }
 
     /// Checks whether the given num is some seq of digits repeated twice.
@@ -66,7 +69,7 @@ mod solution {
     }
 
     fn invalid_ids_that_are_repeated_n(range: RangeInclusive<u64>) -> Vec<u64> {
-        range.filter(|id| is_repeated_n(*id)).collect()
+        range.into_iter().filter(|id| is_repeated_n(*id)).collect()
     }
 
     /// Checks whether the given num is some seq of digits repeated at least twice.

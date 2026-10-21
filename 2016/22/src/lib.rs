@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::max, collections::HashSet, str::FromStr};
+    use std::{cmp::max, collections::HashSet};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
     use pathfinding::prelude::bfs;
 
@@ -54,7 +54,7 @@ mod solution {
 
         // Find the node with used: 0T, and use that to mark out all the immoveable nodes.
         let Some(zero_node) = nodes.iter().find(|node| node.used == 0) else {
-            return Err(anyhow!("Cannot find zero node"));
+            bail!("Cannot find zero node");
         };
         let immoveables = nodes
             .iter()
@@ -82,7 +82,7 @@ mod solution {
         avail: usize,
     }
 
-    impl FromStr for Node {
+    impl std::str::FromStr for Node {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -93,23 +93,23 @@ mod solution {
                 || !tokens[2].ends_with('T')
                 || !tokens[3].ends_with('T')
             {
-                return Err(anyhow!("Cannot split input into tokens: {}", s));
+                bail!("Cannot split input into tokens: {}", s);
             }
 
             let Some((x, y)) = tokens[0]
                 .strip_prefix("/dev/grid/node-x")
                 .and_then(|s| s.split_once("-y"))
             else {
-                return Err(anyhow!("Cannot split input into x and y: {}", tokens[0]));
+                bail!("Cannot split input into x and y: {}", tokens[0]);
             };
             let Some(size) = tokens[1].strip_suffix('T') else {
-                return Err(anyhow!("Cannot extract size from input: {}", tokens[1]));
+                bail!("Cannot extract size from input: {}", tokens[1]);
             };
             let Some(used) = tokens[2].strip_suffix('T') else {
-                return Err(anyhow!("Cannot extract used from input: {}", tokens[2]));
+                bail!("Cannot extract used from input: {}", tokens[2]);
             };
             let Some(avail) = tokens[3].strip_suffix('T') else {
-                return Err(anyhow!("Cannot extract avail from input: {}", tokens[3]));
+                bail!("Cannot extract avail from input: {}", tokens[3]);
             };
 
             let x = x.parse()?;
@@ -119,12 +119,12 @@ mod solution {
             let avail = avail.parse()?;
 
             if size != used + avail {
-                return Err(anyhow!(
+                bail!(
                     "used and avail does not add up to size: {} + {} != {}",
                     used,
                     avail,
                     size
-                ));
+                );
             }
 
             Ok(Self {

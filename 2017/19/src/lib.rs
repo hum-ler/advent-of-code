@@ -11,9 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let tubes = input.parse()?;
@@ -35,7 +33,7 @@ mod solution {
         start: Pos,
     }
 
-    impl FromStr for Tubes {
+    impl std::str::FromStr for Tubes {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -55,7 +53,7 @@ mod solution {
                 .first()
                 .and_then(|row| row.iter().position(|ch| *ch == '|'))
             else {
-                return Err(anyhow!("Cannot find the start pos"));
+                bail!("Cannot find the start pos");
             };
 
             Ok(Self {
@@ -92,7 +90,7 @@ mod solution {
                 '+' => direction = direction_from_split(pos, direction, &tubes.grid),
                 ' ' => break,
                 ch if ch.is_ascii_alphabetic() => letters.push(ch),
-                ch => return Err(anyhow!("Invalid grid element: {}", ch)),
+                ch => bail!("Invalid grid element: {}", ch),
             }
         }
 

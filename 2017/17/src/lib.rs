@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::VecDeque;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
         let steps = input.parse()?;
@@ -30,7 +30,7 @@ mod solution {
         let spinlock = spinlock(steps, 50000000);
 
         let Some(pos) = spinlock.iter().position(|value| *value == 0) else {
-            return Err(anyhow!("Cannot find pos of 0"));
+            bail!("Cannot find pos of 0");
         };
         spinlock
             .get(pos + 1)

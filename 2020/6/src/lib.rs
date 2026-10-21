@@ -47,7 +47,7 @@ mod solution {
         lines.into_iter().for_each(|line| {
             line.chars().for_each(|ch| {
                 if ch.is_ascii_alphabetic() {
-                    *yes_answers.entry(ch).or_default() += 1
+                    *yes_answers.entry(ch).or_default() += 1;
                 }
             });
         });

@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::Reverse, str::FromStr};
-
     use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -50,7 +48,7 @@ mod solution {
         inspections: usize,
     }
 
-    impl FromStr for Monkey {
+    impl std::str::FromStr for Monkey {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -190,7 +188,7 @@ mod solution {
             .iter()
             .map(|monkey| monkey.inspections)
             .collect::<Vec<_>>();
-        inspections.sort_unstable_by_key(|inspection| Reverse(*inspection));
+        inspections.sort_unstable_by_key(|inspection| std::cmp::Reverse(*inspection));
 
         Ok(inspections.into_iter().take(2).product())
     }

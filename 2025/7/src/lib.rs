@@ -125,7 +125,7 @@ mod solution {
                         manifold[row + 1][col - 1] = ManifoldElement::Particle(top_timelines);
 
                         particles.push_back((row + 1, col - 1));
-                    };
+                    }
                     if let ManifoldElement::Particle(right_timelines) = manifold[row + 1][col + 1] {
                         // Rhs is an existing particle pos.
                         manifold[row + 1][col + 1] =
@@ -135,7 +135,7 @@ mod solution {
                         manifold[row + 1][col + 1] = ManifoldElement::Particle(top_timelines);
 
                         particles.push_back((row + 1, col + 1));
-                    };
+                    }
                 }
                 _ => {}
             }

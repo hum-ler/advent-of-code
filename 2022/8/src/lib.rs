@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
     use anyhow::{Context, Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -37,7 +35,7 @@ mod solution {
         cols: usize,
     }
 
-    impl FromStr for Grid {
+    impl std::str::FromStr for Grid {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

@@ -7,12 +7,7 @@ pub fn part_1(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        sync::mpsc::{Receiver, RecvError, Sender},
-        thread::{self, JoinHandle},
-    };
-
-    use anyhow::{Context, Result, anyhow, bail};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
 
     use aoc_2019_intcode::Intcode;
@@ -64,12 +59,14 @@ mod solution {
         ];
         let pressure_sensitive_floor_direction = "south";
 
-        let items = commands
+        let Some(items) = commands
             .iter()
             .filter(|&s| s.starts_with("take "))
             .map(|s| s.strip_prefix("take "))
             .collect::<Option<Vec<_>>>()
-            .context("Cannot derive items")?;
+        else {
+            bail!("Cannot derive items");
+        };
 
         let computer = Computer::try_new(input)?;
 
@@ -83,7 +80,7 @@ mod solution {
                 if let Some((_, token)) = output
                     .trim_end()
                     .strip_suffix(r#" on the keypad at the main airlock.""#)
-                    .and_then(|s| s.rsplit_once(" "))
+                    .and_then(|s| s.rsplit_once(' '))
                 {
                     return Ok(String::from(token));
                 } else {
@@ -96,9 +93,9 @@ mod solution {
     }
 
     struct Computer {
-        input_stream: Option<Sender<isize>>,
-        output_stream: Option<Receiver<isize>>,
-        join_handle: Option<JoinHandle<Result<()>>>,
+        input_stream: Option<std::sync::mpsc::Sender<isize>>,
+        output_stream: Option<std::sync::mpsc::Receiver<isize>>,
+        join_handle: Option<std::thread::JoinHandle<Result<()>>>,
     }
 
     impl Drop for Computer {
@@ -109,7 +106,7 @@ mod solution {
                 match join_handle.join() {
                     Ok(Ok(_)) => {}
                     Ok(Err(error)) => {
-                        if !error.is::<RecvError>() {
+                        if !error.is::<std::sync::mpsc::RecvError>() {
                             eprintln!("{:?}", error);
                         }
                     }
@@ -122,7 +119,7 @@ mod solution {
     impl Computer {
         fn try_new(program: &str) -> Result<Self> {
             let (mut intcode, input_stream, output_stream) = Intcode::new(program)?;
-            let join_handle = thread::spawn(move || intcode.run());
+            let join_handle = std::thread::spawn(move || intcode.run());
 
             Ok(Self {
                 input_stream: Some(input_stream),

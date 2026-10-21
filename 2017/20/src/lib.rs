@@ -11,14 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::Ordering,
-        collections::HashMap,
-        ops::{Add, AddAssign, Mul},
-        str::FromStr,
-    };
+    use std::{cmp::Ordering, collections::HashMap, ops::Mul, str::FromStr};
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -133,7 +128,7 @@ mod solution {
                 .collect::<Result<Vec<_>, _>>()?;
 
             if values.len() != 3 {
-                return Err(anyhow!("Invalid Vector3: {}", s));
+                bail!("Invalid Vector3: {}", s);
             }
 
             Ok(Self {
@@ -144,7 +139,7 @@ mod solution {
         }
     }
 
-    impl Add for Vector3 {
+    impl std::ops::Add for Vector3 {
         type Output = Self;
 
         fn add(self, rhs: Self) -> Self::Output {
@@ -156,7 +151,7 @@ mod solution {
         }
     }
 
-    impl AddAssign for Vector3 {
+    impl std::ops::AddAssign for Vector3 {
         fn add_assign(&mut self, rhs: Self) {
             self.x += rhs.x;
             self.y += rhs.y;
@@ -210,7 +205,7 @@ mod solution {
                 || !vectors[1].starts_with("v=<")
                 || !vectors[2].starts_with("a=<")
             {
-                return Err(anyhow!("Invalid particle: {}", s));
+                bail!("Invalid particle: {}", s);
             }
 
             let Some(Ok(p_0)) = vectors[0]
@@ -218,21 +213,21 @@ mod solution {
                 .and_then(|s| s.strip_suffix('>'))
                 .map(|s| s.trim().parse())
             else {
-                return Err(anyhow!("Invalid p_0: {}", vectors[0]));
+                bail!("Invalid p_0: {}", vectors[0]);
             };
             let Some(Ok(v_0)) = vectors[1]
                 .strip_prefix("v=<")
                 .and_then(|s| s.strip_suffix('>'))
                 .map(|s| s.trim().parse())
             else {
-                return Err(anyhow!("Invalid v_0: {}", vectors[1]));
+                bail!("Invalid v_0: {}", vectors[1]);
             };
             let Some(Ok(a_0)) = vectors[2]
                 .strip_prefix("a=<")
                 .and_then(|s| s.strip_suffix('>'))
                 .map(|s| s.trim().parse())
             else {
-                return Err(anyhow!("Invalid a_0: {}", vectors[2]));
+                bail!("Invalid a_0: {}", vectors[2]);
             };
 
             Ok(Self {

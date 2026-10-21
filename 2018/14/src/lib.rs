@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<String> {
         let recipes = input.parse()?;
@@ -56,7 +56,7 @@ mod solution {
             .map(|ch| ch.to_digit(10).map(|digit| digit as usize))
             .collect::<Option<Vec<_>>>()
         else {
-            return Err(anyhow!("Cannot convert sequence to digits"));
+            bail!("Cannot convert sequence to digits");
         };
         let sequence_len = sequence.len();
 

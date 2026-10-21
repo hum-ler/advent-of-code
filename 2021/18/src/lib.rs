@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{iter::Sum, ops::Add, str::FromStr};
-
     use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<u32> {
@@ -59,7 +57,7 @@ mod solution {
     #[derive(Clone, Debug, PartialEq)]
     struct SnailfishNum(Vec<Token>);
 
-    impl Add for SnailfishNum {
+    impl std::ops::Add for SnailfishNum {
         type Output = Self;
 
         fn add(self, rhs: Self) -> Self::Output {
@@ -78,7 +76,7 @@ mod solution {
         }
     }
 
-    impl FromStr for SnailfishNum {
+    impl std::str::FromStr for SnailfishNum {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -103,7 +101,7 @@ mod solution {
         }
     }
 
-    impl Sum for SnailfishNum {
+    impl std::iter::Sum for SnailfishNum {
         fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
             iter.fold(SnailfishNum(Vec::new()), |acc, num| acc + num)
         }

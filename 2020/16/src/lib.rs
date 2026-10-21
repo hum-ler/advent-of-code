@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::HashSet, ops::RangeInclusive};
+    use std::{collections::HashSet, range::RangeInclusive};
 
     use anyhow::{Context, Result, bail};
 
@@ -63,21 +63,21 @@ mod solution {
                 bail!("Cannot split input into range 1 and 2: {}", ranges);
             };
 
-            let Some((start, end)) = range_1.split_once('-') else {
-                bail!("Cannot split input into start and end: {}", range_1);
+            let Some((start, last)) = range_1.split_once('-') else {
+                bail!("Cannot split input into start and last: {}", range_1);
             };
 
             let start = start.parse()?;
-            let end = end.parse()?;
-            let range_1 = start..=end;
+            let last = last.parse()?;
+            let range_1 = (start..=last).into();
 
-            let Some((start, end)) = range_2.split_once('-') else {
-                bail!("Cannot split input into start and end: {}", range_2);
+            let Some((start, last)) = range_2.split_once('-') else {
+                bail!("Cannot split input into start and last: {}", range_2);
             };
 
             let start = start.parse()?;
-            let end = end.parse()?;
-            let range_2 = start..=end;
+            let last = last.parse()?;
+            let range_2 = (start..=last).into();
 
             Ok(Self {
                 name,

@@ -11,7 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp, collections::HashSet, str::FromStr};
+    use std::{cmp, collections::HashSet};
 
     use anyhow::{Context, Result, anyhow, bail};
 
@@ -78,7 +78,7 @@ mod solution {
         up_fold_count: u32,
     }
 
-    impl FromStr for Instructions {
+    impl std::str::FromStr for Instructions {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {

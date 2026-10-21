@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
     use anyhow::{Context, Result, bail};
     use pathfinding::prelude::bfs;
 
@@ -61,7 +59,7 @@ mod solution {
         end: Pos,
     }
 
-    impl FromStr for Area {
+    impl std::str::FromStr for Area {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -104,8 +102,12 @@ mod solution {
                 })
                 .collect();
 
-            let start = start.expect("Cannot find start");
-            let end = end.expect("Cannot find end");
+            let Some(start) = start else {
+                bail!("Cannot find start");
+            };
+            let Some(end) = end else {
+                bail!("Cannot find end");
+            };
 
             Ok(Self {
                 heights,

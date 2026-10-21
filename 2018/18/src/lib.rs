@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{collections::HashMap, str::FromStr};
+    use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
         let mut area = input.parse::<Area>()?;
@@ -87,7 +87,7 @@ mod solution {
         size: usize,
     }
 
-    impl FromStr for Area {
+    impl std::str::FromStr for Area {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -108,7 +108,7 @@ mod solution {
             let size = grid.len();
             for row in &grid {
                 if row.len() != size {
-                    return Err(anyhow!("Invalid input (not a square): {}", s));
+                    bail!("Invalid input (not a square): {}", s);
                 }
             }
 

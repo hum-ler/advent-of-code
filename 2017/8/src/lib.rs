@@ -11,9 +11,9 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{cmp::max, collections::HashMap};
+    use std::collections::HashMap;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, anyhow, bail};
 
     pub(super) fn part_1(input: &str) -> Result<i32> {
         let instructions = input
@@ -40,7 +40,7 @@ mod solution {
 
         let mut registers = HashMap::new();
         let highest_value_held = instructions.into_iter().fold(None, |acc, instruction| {
-            max(acc, instruction.exec(&mut registers))
+            std::cmp::max(acc, instruction.exec(&mut registers))
         });
 
         highest_value_held.ok_or(anyhow!("Cannot find highest register value held"))
@@ -61,7 +61,7 @@ mod solution {
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             let tokens = value.split_whitespace().collect::<Vec<_>>();
             if tokens.len() != 3 {
-                return Err(anyhow!("Cannot split input: {}", value));
+                bail!("Cannot split input: {}", value);
             }
 
             let operand = tokens[2].parse::<i32>()?;
@@ -121,15 +121,12 @@ mod solution {
 
         fn try_from(value: &'a str) -> std::result::Result<Self, Self::Error> {
             let Some((action, condition)) = value.split_once(" if ") else {
-                return Err(anyhow!(
-                    "Cannot split input into action and condition: {}",
-                    value
-                ));
+                bail!("Cannot split input into action and condition: {}", value);
             };
 
             let tokens = action.split_whitespace().collect::<Vec<_>>();
             if tokens.len() != 3 {
-                return Err(anyhow!("Cannot split action: {}", action));
+                bail!("Cannot split action: {}", action);
             }
 
             let operand = tokens[2].parse::<i32>()?;

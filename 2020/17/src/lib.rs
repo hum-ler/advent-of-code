@@ -11,10 +11,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::{
-        cmp::{max, min},
-        collections::HashSet,
-    };
+    use std::{array, collections::HashSet};
 
     use anyhow::{Result, anyhow, bail};
 
@@ -61,7 +58,7 @@ mod solution {
             .flat_map(|(y, line)| {
                 line.char_indices().filter_map(move |(x, ch)| match ch {
                     '#' => {
-                        let pos = std::array::from_fn(|dim| match dim {
+                        let pos = array::from_fn(|dim| match dim {
                             0 => x as i32,
                             1 => y as i32,
                             _ => 0,
@@ -77,7 +74,7 @@ mod solution {
     }
 
     fn neighbours<const N: usize>(pos: &Pos<N>) -> impl Iterator<Item = Pos<N>> {
-        let dim_ranges = std::array::from_fn(|dim| (pos[dim] - 1, pos[dim] + 1));
+        let dim_ranges = array::from_fn(|dim| (pos[dim] - 1, pos[dim] + 1));
 
         cartesian_product(dim_ranges).filter(move |neighbour| neighbour != pos)
     }
@@ -87,8 +84,8 @@ mod solution {
             .iter()
             .fold([(i32::MAX, i32::MIN); N], |mut acc, pos| {
                 for dim in 0..N {
-                    acc[dim].0 = min(acc[dim].0, pos[dim]);
-                    acc[dim].1 = max(acc[dim].1, pos[dim]);
+                    acc[dim].0 = std::cmp::min(acc[dim].0, pos[dim]);
+                    acc[dim].1 = std::cmp::max(acc[dim].1, pos[dim]);
                 }
 
                 acc
@@ -105,8 +102,7 @@ mod solution {
     fn cycle<const N: usize>(pocket_dim: PocketDim<N>) -> PocketDim<N> {
         let bounding_box = bounding_box(&pocket_dim);
 
-        let dim_ranges =
-            std::array::from_fn(|dim| (bounding_box[dim].0 - 1, bounding_box[dim].1 + 1));
+        let dim_ranges = array::from_fn(|dim| (bounding_box[dim].0 - 1, bounding_box[dim].1 + 1));
 
         cartesian_product(dim_ranges)
             .filter(|pos| {
@@ -131,7 +127,7 @@ mod solution {
             .iter()
             .any(|(dim_min, dim_max)| dim_min > dim_max);
 
-        let mut counters = std::array::from_fn(|dim| dim_ranges[dim].0);
+        let mut counters = array::from_fn(|dim| dim_ranges[dim].0);
         let mut overflowed = false;
 
         std::iter::from_fn(move || {

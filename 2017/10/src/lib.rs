@@ -13,7 +13,7 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 mod solution {
     use std::collections::VecDeque;
 
-    use anyhow::{Result, anyhow};
+    use anyhow::{Result, bail};
 
     use aoc_2017_knot_hash::{knot_hash, process_circular_list};
 
@@ -34,7 +34,7 @@ mod solution {
     /// method, and then calculates the product of the first 2 elements in the list.
     fn find_product_of_first_2_elements(size: usize, lengths: &[usize]) -> Result<u32> {
         if size < 2 {
-            return Err(anyhow!("Invalid size (too small): {}", size));
+            bail!("Invalid size (too small): {}", size);
         }
 
         if size == 2 {

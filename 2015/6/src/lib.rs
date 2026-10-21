@@ -11,8 +11,6 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::str::FromStr;
-
     use anyhow::{Result, bail};
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
@@ -81,7 +79,7 @@ mod solution {
         bottom_right: (usize, usize),
     }
 
-    impl FromStr for Instruction {
+    impl std::str::FromStr for Instruction {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
