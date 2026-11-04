@@ -22,12 +22,20 @@ mod solution {
     }
 
     pub(super) fn part_2(input: &str) -> Result<usize> {
+        // See https://www.reddit.com/r/adventofcode/comments/a7j9zc/2018_day_19_solutions.
+        //
+        // The solution is the sum of all factors of the value in registers[4].
+
         let mut device = Device::try_from(input)?;
         device.registers[0] = 1;
 
-        device.run()?;
+        while device.registers[0] != 0 {
+            device.step()?;
+        }
 
-        Ok(device.registers[0])
+        Ok((1..=device.registers[4])
+            .filter(|d| device.registers[4] % d == 0)
+            .sum())
     }
 
     struct Instruction<'a> {

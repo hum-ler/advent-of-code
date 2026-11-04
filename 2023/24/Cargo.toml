@@ -7,3 +7,4 @@ edition = "2024"
 anyhow.workspace = true
 itertools.workspace = true
 nalgebra.workspace = true
+z3.workspace = true

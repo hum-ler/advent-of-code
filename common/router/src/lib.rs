@@ -195,6 +195,8 @@ pub fn map_to_solution(year: u16, day: u8, part: u8) -> Option<Box<Solution>> {
         (2018, 19, 2) => Some(Box::new(aoc_2018_19::part_2)),
         (2018, 20, 1) => Some(Box::new(aoc_2018_20::part_1)),
         (2018, 20, 2) => Some(Box::new(aoc_2018_20::part_2)),
+        (2018, 21, 1) => Some(Box::new(aoc_2018_21::part_1)),
+        (2018, 21, 2) => Some(Box::new(aoc_2018_21::part_2)),
         (2018, 22, 1) => Some(Box::new(aoc_2018_22::part_1)),
         (2018, 22, 2) => Some(Box::new(aoc_2018_22::part_2)),
         (2018, 23, 1) => Some(Box::new(aoc_2018_23::part_1)),

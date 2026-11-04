@@ -11,55 +11,102 @@ pub fn part_2(input: &str) -> Result<Box<dyn Display>> {
 }
 
 mod solution {
-    use std::range::RangeInclusive;
+    use std::{array::from_fn, range::RangeInclusive, str::FromStr};
 
-    use anyhow::{Result, bail};
+    use anyhow::{Result, anyhow, bail};
     use itertools::Itertools;
-    use nalgebra::{Point3, Vector3, matrix, point, vector};
+    use nalgebra::{Point3, Scalar, Vector3, matrix, point, vector};
+    use z3::{
+        SatResult, Solver,
+        ast::{Ast, Int},
+    };
 
     pub(super) fn part_1(input: &str) -> Result<usize> {
-        // L_0: P_0 + t_0 * v_0
-        // L_1: P_0 + t_1 * v_1
+        // L_n: P_n + t_n * v_n
+        // L_m: P_n + t_m * v_m
         //
         // At the intersection:
-        //          P_0 + t_0 * v_0 = P_1 + t_1 * v_1
-        // => v_0 * t_0 - v_1 * t_1 = P_1 - P_0
+        //          P_n + t_n * v_n = P_m + t_m * v_m
+        // => v_n * t_n - v_m * t_m = P_m - P_n
         //
-        // Solve for t_0 and t_1, where t_0, t_1 >= 0;
+        // Solve for t_n and t_m, where t_n, t_m >= 0;
         // and that:
-        //   x = P_0.x + t_0 * v_0.x
-        //   y = P_0.y + t_0 * v_0.y
+        //   x = P_n.x + t_n * v_n.x
+        //   y = P_n.y + t_n * v_n.y
         // where lower_bound <= x, y <= upper_bound.
 
         find_x_y_collisions(input, (200000000000000.0..=400000000000000.0).into())
     }
 
     pub(super) fn part_2(input: &str) -> Result<i64> {
-        // L_0: P_0 + t_0 * v_0
-        // L_1: P_1 + t_1 * v_1
-        // L_2: P_2 + t_2 * v_2
+        // L_rock: P + t * v, t >= 0
         //
-        // We want to solve for t_0, t_1, t_2, where t_0, t_1, t_2 >= 0;
-        // such that, the 3 points on the 3 lines are collinear. From there we can find the
-        // displacement vectors:
-        // D_1: (P_1 + t_1 * v_1) - (P_0 + t_0 * v_0)
-        // D_2: (P_2 + t_2 * v_2) - (P_0 + t_0 * v_0)
-        // Since the points are collinear, the cross-product of D_1 and D_2 is the 0 vector:
-        //             | x y z |
-        // D_1 x D_2 = |       | = 0
-        //             |       |
+        // Let P = (P.x P.y P.z), v = (v.x v.y v.z).
 
-        dbg!(input);
+        let hailstones = input
+            .lines()
+            .map(str::parse::<Hailstone3<i64>>)
+            .collect::<Result<Vec<_>>>()?;
 
-        todo!()
+        let px = Int::new_const("px");
+        let py = Int::new_const("py");
+        let pz = Int::new_const("pz");
+        let vx = Int::new_const("vx");
+        let vy = Int::new_const("vy");
+        let vz = Int::new_const("vz");
+
+        let solver = Solver::new();
+
+        let t: [Int; 3] = from_fn(|_| {
+            let t = Int::fresh_const("t");
+
+            solver.assert(t.gt(Int::from(0)));
+
+            t
+        });
+        solver.assert(Int::distinct(&t));
+
+        for (index, hailstone) in hailstones.iter().take(3).enumerate() {
+            solver.assert(
+                (Int::from(hailstone.point.x) + &t[index] * Int::from(hailstone.direction.x))
+                    .eq(&px + &t[index] * &vx),
+            );
+            solver.assert(
+                (Int::from(hailstone.point.y) + &t[index] * Int::from(hailstone.direction.y))
+                    .eq(&py + &t[index] * &vy),
+            );
+            solver.assert(
+                (Int::from(hailstone.point.z) + &t[index] * Int::from(hailstone.direction.z))
+                    .eq(&pz + &t[index] * &vz),
+            );
+        }
+
+        if let SatResult::Sat = solver.check()
+            && let Some(model) = solver.get_model()
+            && let Some(x) = model.eval(&px, true).and_then(|d| d.as_i64())
+            && let Some(y) = model.eval(&py, true).and_then(|d| d.as_i64())
+            && let Some(z) = model.eval(&pz, true).and_then(|d| d.as_i64())
+        {
+            Ok(x + y + z)
+        } else {
+            Err(anyhow!("Cannot find a solution"))
+        }
     }
 
-    struct Hailstone3 {
-        point: Point3<f64>,
-        direction: Vector3<f64>,
+    struct Hailstone3<T>
+    where
+        T: Copy + FromStr + Scalar,
+        anyhow::Error: From<T::Err>,
+    {
+        point: Point3<T>,
+        direction: Vector3<T>,
     }
 
-    impl std::str::FromStr for Hailstone3 {
+    impl<T> FromStr for Hailstone3<T>
+    where
+        T: Copy + FromStr + Scalar,
+        anyhow::Error: From<T::Err>,
+    {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
@@ -96,7 +143,7 @@ mod solution {
     fn find_x_y_collisions(input: &str, range: RangeInclusive<f64>) -> Result<usize> {
         let hailstones = input
             .lines()
-            .map(str::parse::<Hailstone3>)
+            .map(str::parse::<Hailstone3<f64>>)
             .collect::<Result<Vec<_>>>()?;
 
         Ok(hailstones
@@ -107,8 +154,8 @@ mod solution {
     }
 
     fn has_x_y_collision_in_range(
-        hailstone: &Hailstone3,
-        other: &Hailstone3,
+        hailstone: &Hailstone3<f64>,
+        other: &Hailstone3<f64>,
         range: RangeInclusive<f64>,
     ) -> bool {
         // Note: do not attempt to compare x_0 to x_1 and y_0 to y_1. Due to the nature of floating
@@ -154,7 +201,6 @@ mod solution {
         }
 
         #[test]
-        #[ignore = "no solution"]
         fn example_2() {
             assert_eq!(part_2(INPUT).unwrap(), 47);
         }

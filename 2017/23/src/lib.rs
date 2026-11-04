@@ -19,17 +19,28 @@ mod solution {
         Program::try_from(input)?.count_mul()
     }
 
-    pub(super) fn part_2(input: &str) -> Result<i64> {
+    pub(super) fn part_2(input: &str) -> Result<usize> {
+        // See https://www.reddit.com/r/adventofcode/comments/7lms6p/2017_day_23_solutions.
+        //
+        // The real difficulty is in recognising that after setting up register b, the repeating
+        // chunk of instructions is actually a (non-)primality check.
+
         let mut program = Program::try_from(input)?;
         program.registers.entry("a").or_insert(1);
 
-        program.run()?;
+        // Run the program until b is initialised.
+        program.run(6)?;
 
-        program
-            .registers
-            .get("h")
-            .copied()
-            .ok_or(anyhow!("Cannot get value of register h"))
+        if !program.registers.contains_key("b") {
+            bail!("Cannot get value of register b");
+        }
+
+        let b = u64::try_from(program.registers["b"])?;
+
+        Ok(std::iter::successors(Some(b), |b| b.checked_add(17))
+            .take(1001)
+            .filter(|b| !primal::is_prime(*b))
+            .count())
     }
 
     type Registers<'a> = HashMap<&'a str, i64>;
@@ -143,9 +154,16 @@ mod solution {
     }
 
     impl Program<'_> {
-        fn run(&mut self) -> Result<()> {
-            while self.ip >= 0 && self.ip < self.instructions.len() as isize {
+        /// Runs the [Program] until it exits normally, or up to `steps` [Instruction]s.
+        ///
+        /// Does not reset [Program::ip] or [Program::registers].
+        ///
+        /// Set `steps` to 1 to execute a single [Instruction] at a time.
+        fn run(&mut self, mut steps: usize) -> Result<()> {
+            while steps > 0 && self.ip >= 0 && self.ip < self.instructions.len() as isize {
                 self.instructions[self.ip as usize].exec(&mut self.registers, &mut self.ip)?;
+
+                steps -= 1;
             }
 
             Ok(())
