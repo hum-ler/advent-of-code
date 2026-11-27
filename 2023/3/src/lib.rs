@@ -135,17 +135,17 @@ mod solution {
             col_last
         };
 
-        for row in row_start..=row_end {
-            for col in col_start..=col_last {
-                let ch = schematic.chars[row][col];
-
-                if ch != '.' && !ch.is_ascii_digit() {
-                    return true;
-                }
-            }
-        }
-
-        false
+        schematic
+            .chars
+            .iter()
+            .take(row_end + 1)
+            .skip(row_start)
+            .any(|row| {
+                row.iter()
+                    .take(col_last + 1)
+                    .skip(col_start)
+                    .any(|ch| *ch != '.' && !ch.is_ascii_digit())
+            })
     }
 
     struct PartNum {

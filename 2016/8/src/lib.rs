@@ -93,11 +93,9 @@ mod solution {
                         bail!("Invalid height: {}", height);
                     }
 
-                    for row in 0..*height {
-                        for col in 0..*width {
-                            screen.pixels[row][col] = true;
-                        }
-                    }
+                    screen.pixels.iter_mut().take(*height).for_each(|row| {
+                        row.iter_mut().take(*width).for_each(|pixel| *pixel = true);
+                    });
                 }
                 Instruction::RotateRow(row, size) => {
                     if *row >= screen.height {
