@@ -521,6 +521,16 @@ pub fn map_to_solution(year: u16, day: u8, part: u8) -> Option<Box<Solution>> {
         (2025, 11, 1) => Some(Box::new(aoc_2025_11::part_1)),
         (2025, 11, 2) => Some(Box::new(aoc_2025_11::part_2)),
         (2025, 12, 1) => Some(Box::new(aoc_2025_12::part_1)),
+        (2026, 1, 1) => Some(Box::new(aoc_2026_1::part_1)),
+        (2026, 1, 2) => Some(Box::new(aoc_2026_1::part_2)),
+        (2026, 2, 1) => Some(Box::new(aoc_2026_2::part_1)),
+        (2026, 2, 2) => Some(Box::new(aoc_2026_2::part_2)),
+        (2026, 3, 1) => Some(Box::new(aoc_2026_3::part_1)),
+        (2026, 3, 2) => Some(Box::new(aoc_2026_3::part_2)),
+        (2026, 4, 1) => Some(Box::new(aoc_2026_4::part_1)),
+        (2026, 4, 2) => Some(Box::new(aoc_2026_4::part_2)),
+        (2026, 5, 1) => Some(Box::new(aoc_2026_5::part_1)),
+        (2026, 5, 2) => Some(Box::new(aoc_2026_5::part_2)),
         _ => None,
     }
 }
