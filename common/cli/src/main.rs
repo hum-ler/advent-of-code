@@ -5,7 +5,7 @@ use clap::Parser;
 
 #[derive(Parser)]
 struct Args {
-    #[arg(value_parser = clap::value_parser!(u16).range(2015..=2025))]
+    #[arg(value_parser = clap::value_parser!(u16).range(2015..=2026))]
     year: u16,
 
     #[arg(value_parser = clap::value_parser!(u8).range(1..=25))]

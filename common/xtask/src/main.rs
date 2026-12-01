@@ -18,8 +18,8 @@ fn main() -> Result<()> {
         3 => {
             let year: u16 = args[1].parse().context("Invalid year format")?;
             let day: u8 = args[2].parse().context("Invalid day format")?;
-            if !(2015..=2025).contains(&year) {
-                bail!("Year must be between 2015 and 2025");
+            if !(2015..=2026).contains(&year) {
+                bail!("Year must be between 2015 and 2026");
             }
             if !(1..=25).contains(&day) {
                 bail!("Day must be between 1 and 25");
